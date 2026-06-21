@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackr — Dart Export (Pilot)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --magenta:#FF2D6E; --lime:#C2F03C; --ember:#E0371C; --safe:#2FB37A;
+    --ink:#0B0B0C; --surface:#161618; --card:#1C1C1F; --elev:#232327; --line:#2A2A2E;
+    --paper:#F4F4F1; --muted:#A6A6AC; --faint:#6E6E76;
+    --disp:'Space Grotesk',sans-serif; --ui:'Hanken Grotesk',sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--paper);font-family:var(--ui);line-height:1.5;
+    -webkit-font-smoothing:antialiased;padding:0 0 100px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono);letter-spacing:.02em}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+  h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.05}
+
+  /* hero */
+  .hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .brandline{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .wm{font-family:var(--disp);font-weight:600;font-size:20px}
+  .wm .sp{letter-spacing:.42em}
+  .wm .r2{color:var(--magenta)}
+  .hero h1{font-size:46px;font-weight:600;max-width:18ch;margin-top:6px}
+  .hero h1 em{font-style:normal;color:var(--magenta)}
+  .hero p.lead{color:var(--muted);font-size:17px;max-width:62ch;margin-top:18px}
+  .meta{display:flex;gap:36px;flex-wrap:wrap;margin-top:30px}
+  .meta div{display:flex;flex-direction:column;gap:3px}
+  .meta .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .meta .v{font-weight:600;font-size:14px}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+  .sec-h .num{font-family:var(--mono);color:var(--magenta);font-size:13px}
+  .sec-h h2{font-size:26px;font-weight:600}
+  p.sub{color:var(--muted);max-width:64ch;margin-bottom:24px}
+
+  /* callout */
+  .callout{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(180deg,rgba(194,240,60,.06),rgba(194,240,60,.02));
+    border:1px solid rgba(194,240,60,.22);border-radius:18px;padding:20px 22px;margin-top:8px}
+  .callout .tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);
+    background:rgba(194,240,60,.12);border-radius:999px;padding:5px 11px;margin-top:1px}
+  .callout p{color:var(--paper);font-size:14.5px}
+  .callout b{color:var(--lime)}
+
+  /* cards grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card .ct{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .card .dot{width:7px;height:7px;border-radius:50%;background:var(--safe);box-shadow:0 0 9px rgba(47,179,122,.6)}
+  .card .dot.soon{background:var(--faint);box-shadow:none}
+  .card h4{font-family:var(--ui);font-weight:600;font-size:14.5px}
+  .card p{color:var(--muted);font-size:12.5px;margin-top:5px}
+  .card .file{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:9px;word-break:break-all}
+
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:120px}
+  .node.k{border-color:rgba(255,45,110,.4)}
+  .node.lime{border-color:rgba(194,240,60,.35)}
+  .node .nt{font-weight:600;font-size:13.5px}
+  .node .nl{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:3px}
+  .arr{color:var(--faint);font-size:18px}
+
+  /* tree */
+  .tree{background:#0e0e10;border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+    font-family:var(--mono);font-size:12.5px;line-height:1.95;color:var(--muted);overflow:auto}
+  .tree .d{color:var(--magenta)}
+  .tree .ok{color:var(--safe)}
+  .tree .c{color:var(--faint)}
+
+  /* steps */
+  ol.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+  ol.steps li{counter-increment:s;position:relative;padding-left:46px;color:var(--muted);font-size:14.5px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:9px;
+    background:var(--magenta);color:#fff;font-family:var(--disp);font-weight:600;display:grid;place-items:center;font-size:14px}
+  ol.steps li b{color:var(--paper)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--elev);padding:2px 6px;border-radius:6px;color:#e7e7e2}
+
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted)}
+  .pill .d{width:6px;height:6px;border-radius:50%;background:var(--lime)}
+  .pillrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+  .foot{padding-top:38px;color:var(--faint);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brandline">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-label="Trackr">
+        <defs><linearGradient id="cm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F03C"/><stop offset="1" stop-color="#FF2D6E"/></linearGradient></defs>
+        <circle cx="50" cy="46" r="39" fill="none" stroke="url(#cm)" stroke-width="2" opacity="0.18"/>
+        <path d="M40.76 71.4 A27 27 0 1 1 59.24 71.4" fill="none" stroke="url(#cm)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M43.7 53 L50 87 L56.3 53 Z" fill="url(#cm)"/>
+        <circle cx="50" cy="46" r="7.6" fill="url(#cm)"/>
+      </svg>
+      <span class="wm">T<span class="sp">RACK</span><span class="r2">R</span></span>
+    </div>
+    <div class="eyebrow">Prototype → Flutter · Complete</div>
+    <h1>Every screen, converted to <em>Dart</em>.</h1>
+    <p class="lead">The full prototype ported to idiomatic Flutter — re-skinned tokens, the scan-ring mark, all 72 custom icons, and ~42 screens across all five groups — wired to your <span class="mono">go_router</span> / <span class="mono">flutter_svg</span> conventions and runnable against bundled mock data.</p>
+    <div class="meta">
+      <div><span class="k">Folder</span><span class="v mono">dart_export/</span></div>
+      <div><span class="k">Screens</span><span class="v">~42 · 5 groups</span></div>
+      <div><span class="k">Icons</span><span class="v">72 + brand mark</span></div>
+      <div><span class="k">Target</span><span class="v">Flutter · go_router</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="callout">
+      <span class="tag">Status</span>
+      <p>All five groups are converted — <b>onboarding & auth, the app, tracker, the Flare Network, and settings</b>. Drop <code>lib/</code> + <code>assets/</code> into your project, adopt the token file, and point <code>TrackrData</code> at your <code>VehicleService</code>. Field names already mirror your <code>Vehicle</code> model, so wiring is mechanical.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="num">01</span><h2>What's in the box</h2></div>
+    <p class="sub">Foundation + every screen. Everything renders against bundled mock data, so it runs with no backend.</p>
+    <div class="grid">
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Design tokens</h4></div><p>Re-skinned to magenta / lime / ember. Class &amp; member names unchanged — your existing screens recompile.</p><div class="file">utils/premium_design_system.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Brand mark + wordmark</h4></div><p>SVG scan-ring, glow variant, animated scan ripples, T·RACK·R wordmark.</p><div class="file">widgets/trackr_mark.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Icon system · 72 icons</h4></div><p>Every <span class="mono">ic()</span> glyph exported as an SVG asset + a colour-inheriting widget.</p><div class="file">widgets/trackr_icon.dart · assets/icons/</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Buttons + chrome</h4></div><p>Primary/ghost/soft/danger, map backdrop, status pills, headers.</p><div class="file">widgets/trackr_buttons.dart · trackr_chrome.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Splash · Sign in</h4></div><p>Radar entry with two doors; restyled auth with passkey.</p><div class="file">screens/splash_screen.dart · auth_screen.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>5-tab shell</h4></div><p>Fleet landing tab + center Network orb, state-preserving.</p><div class="file">screens/app_shell.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Fleet · Map</h4></div><p>Vehicle list with stat strip &amp; chips; live map with markers + near-you sheet.</p><div class="file">screens/fleet_screen.dart · map_screen.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Vehicle detail</h4></div><p>Hero, stats, info, the full premium tracker panel + locked state.</p><div class="file">screens/vehicle_screen.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Pitch · Search · Network</h4></div><p>Onboarding pitch, public + in-app search, and the full Flare Network flow.</p><div class="file">pitch · public_search · network_screens</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Tracker sub-flows</h4></div><p>Locate, geofences (+ editor), trips, trip replay, kill switch, speed, share, health.</p><div class="file">tracker_screens.dart</div></div>
+      <div class="card"><div class="ct"><span class="dot"></span><h4>Settings · Premium</h4></div><p>Settings hub + 8 sub-pages and the paywall.</p><div class="file">settings_screens.dart · paywall_screen.dart</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="num">02</span><h2>The flow — wired</h2></div>
+    <p class="sub">Every route is wired to a real screen (paths final, per the integration guide). The spine below is the backbone; tracker, network and settings sub-flows branch off it.</p>
+    <div class="flow">
+      <div class="node k"><div class="nt">Splash</div><div class="nl">/splash</div></div><span class="arr">→</span>
+      <div class="node"><div class="nt">Sign in</div><div class="nl">/auth</div></div><span class="arr">→</span>
+      <div class="node lime"><div class="nt">App shell · 5 tabs</div><div class="nl">/app</div></div><span class="arr">→</span>
+      <div class="node"><div class="nt">Vehicle detail</div><div class="nl">/vehicle/:id</div></div>
+    </div>
+    <div class="pillrow" style="margin-top:18px">
+      <span class="pill"><span class="d"></span>Slide-up + fade transitions</span>
+      <span class="pill"><span class="d"></span>Pulsing live markers</span>
+      <span class="pill"><span class="d"></span>Tracker panel + locked state</span>
+      <span class="pill"><span class="d"></span>Mock data, no backend</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="num">03</span><h2>File tree</h2></div>
+    <div class="tree"><span class="c"># drag lib/ + assets/ into your project</span>
+<span class="d">dart_export/</span>
+├─ pubspec.yaml          <span class="c"># deps + asset registration</span>
+├─ README.md             <span class="c"># wiring guide</span>
+├─ <span class="d">lib/</span>
+│  ├─ main.dart
+│  ├─ <span class="d">utils/</span>   premium_design_system.dart  <span class="ok"># Pass-1 re-skin</span>
+│  ├─ <span class="d">router/</span>  app_router.dart
+│  ├─ <span class="d">data/</span>    trackr_data.dart            <span class="c"># mock — swap for VehicleService</span>
+│  ├─ <span class="d">widgets/</span> trackr_mark · trackr_icon · trackr_buttons · trackr_chrome
+│  └─ <span class="d">screens/</span> 23 files — every screen, all 5 groups
+└─ <span class="d">assets/</span>
+   ├─ <span class="d">brand/</span>  trackr-mark.svg
+   └─ <span class="d">icons/</span>  <span class="ok">72 × *.svg</span></div>
+  </section>
+
+  <section style="border-bottom:none">
+    <div class="sec-h"><span class="num">04</span><h2>Wiring it in</h2></div>
+    <ol class="steps">
+      <li><b>Tokens (Pass 1).</b> Replace the body of your <code>utils/premium_design_system.dart</code> with the one here — names match, so every existing screen recompiles and instantly re-skins.</li>
+      <li><b>Assets.</b> Copy <code>assets/brand/</code> + <code>assets/icons/</code> in and register both under <code>flutter: assets:</code>.</li>
+      <li><b>Data.</b> Screens read getters on <code>TrackrVehicle</code> (field names mirror your uploaded <code>Vehicle</code>). Point them at your <code>VehicleService</code> stream — the swap is mechanical.</li>
+      <li><b>Routes.</b> Paths in <code>app_router.dart</code> are final. Replace each <code>_Pending(...)</code> with a real screen as it's converted.</li>
+      <li><b>Verify in your project.</b> Confirm it builds &amp; looks right, then swap mock data for live — the screens read only the model getters, so it's a mechanical change.</li>
+    </ol>
+    <p class="foot">Full conversion · ~42 screens across 5 groups, 72 icons, re-skinned tokens · field names matched to your uploaded Vehicle model. Use the Download button to grab the <span class="mono">dart_export/</span> folder.</p>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Platform  Firebase App Id
+web       1:933707214399:web:0772f8822cb5a9d8f1128a
+android   1:933707214399:android:646bbdc02068007cf1128a
+ios       1:933707214399:ios:ecce346dc9514ef2f1128a
+macos     1:933707214399:ios:ecce346dc9514ef2f1128a
+windows   1:933707214399:web:22faafb733bb2e83f1128a

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackr — A whole city, keeping watch.</title>
+<link rel="stylesheet" href="assets/trackr.css">
+<link rel="stylesheet" href="assets/phone.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="site">
+
+<nav class="site-nav" id="nav">
+  <a class="site-brand" href="#top" id="navBrand"></a>
+  <div class="site-navlinks">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#get" class="btn btn-amber">Become a Guardian</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="site-hero" id="top">
+  <div class="site-wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><span class="scan spin"></span> The Flare Network · live in Lagos</span>
+      <h1>When one car is stolen, <span class="grad">the whole city looks.</span></h1>
+      <p class="hero-sub">Trackr turns every phone into a quiet lookout. Report a stolen vehicle and a Flare goes up — everyone nearby scans for it, and the moment it passes someone, you get a location.</p>
+      <div class="hero-cta">
+        <a href="#get" class="btn btn-amber btn-lg">Become a Guardian — free</a>
+        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+      </div>
+      <div class="hero-trust">
+        <span class="titem" id="t1"></span>
+        <span class="titem" id="t2"></span>
+        <span class="titem" id="t3"></span>
+      </div>
+    </div>
+    <div class="hero-phone-wrap">
+      <div class="hero-phone-glow"></div>
+      <div class="mk-device lg" data-screen="incoming" style="position:relative;z-index:2"></div>
+    </div>
+  </div>
+</header>
+
+<!-- TRUST STRIP -->
+<section class="logo-strip">
+  <div class="site-wrap">
+    <div class="lbl">Built for everyone on the road</div>
+    <div class="logo-row" id="logoRow"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="site-section" id="how">
+  <div class="site-wrap">
+    <div class="sec-head sr">
+      <span class="sec-eyebrow">How the Flare Network works</span>
+      <h2>No cameras. No waiting. Just everyone, watching together.</h2>
+      <p>A Flare is a stolen-vehicle alert that travels across the network — like a beacon passed from one watchtower to the next, until the car is found.</p>
+    </div>
+    <div class="flare-steps" id="flareSteps"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="site-section" id="features" style="padding-top:0">
+  <div class="site-wrap">
+    <div class="sec-head sr">
+      <span class="sec-eyebrow">The app</span>
+      <h2>Quiet until it matters.</h2>
+      <p>Calm and out of your way every day — then the only thing in the room when something happens.</p>
+    </div>
+
+    <div class="feature-row sr">
+      <div class="feature-copy">
+        <span class="sec-eyebrow">Your fleet</span>
+        <h3>Every vehicle you love, in one calm view.</h3>
+        <p>One car or a whole fleet — see what's active, what's parked, and what needs you, at a glance. Tap any vehicle for live status, location and trip history.</p>
+        <div class="feature-list" id="fl1"></div>
+      </div>
+      <div class="feature-media boxed"><div class="mk-device" data-screen="fleet"></div></div>
+    </div>
+
+    <div class="feature-row flip sr">
+      <div class="feature-copy">
+        <span class="sec-eyebrow">The Flare Network</span>
+        <h3>1,840 guardians, watching within 20 miles.</h3>
+        <p>Every Trackr nearby quietly scans for flagged plates. When a stolen vehicle passes someone, the owner gets a live location — and the network lights up until it's recovered.</p>
+        <div class="feature-list" id="fl2"></div>
+      </div>
+      <div class="feature-media boxed"><div class="mk-device" data-screen="alerts"></div></div>
+    </div>
+
+    <div class="feature-row sr">
+      <div class="feature-copy">
+        <span class="sec-eyebrow">Live map &amp; analytics</span>
+        <h3>Know where everything is — and where it's been.</h3>
+        <p>Follow your vehicles in real time, replay any trip, and see the distance, drive time and guardian impact you've built up over the week.</p>
+        <div class="feature-list" id="fl3"></div>
+      </div>
+      <div class="feature-media boxed"><div class="mk-device" data-screen="stats"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="site-section privacy sr" id="privacy">
+  <div class="site-wrap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Private by design</span>
+      <h2>You only ever see vehicles. Never people.</h2>
+      <p>A watch network only works if everyone trusts it. So we built Trackr to protect the guardians as fiercely as the cars.</p>
+    </div>
+    <div class="privacy-grid" id="privacyGrid"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="site-section" id="pricing">
+  <div class="site-wrap">
+    <div class="sec-head sr">
+      <span class="sec-eyebrow">Pricing</span>
+      <h2>Free to keep watch. Always.</h2>
+      <p>The network protects everyone for free. Premium gives owners the full picture — and final pricing lands at launch.</p>
+    </div>
+    <div class="price-grid sr">
+      <div class="price-card">
+        <div class="pc-name" id="pcGuardian"></div>
+        <div class="pc-price">Free<span class="per"> forever</span></div>
+        <div class="pc-note">For everyone. This is the network.</div>
+        <div class="pc-feats" id="freeFeats"></div>
+        <a href="#get" class="btn btn-soft btn-block">Become a Guardian</a>
+      </div>
+      <div class="price-card feat">
+        <div class="pc-name" id="pcPremium"></div>
+        <div class="pc-price"><span class="tbd-tag">Pricing TBD</span></div>
+        <div class="pc-note">Announced at launch · early Guardians get founder pricing</div>
+        <div class="pc-feats" id="premFeats"></div>
+        <a href="#get" class="btn btn-amber btn-block">Join the waitlist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="site-section final-cta" id="get">
+  <div class="site-wrap">
+    <div class="cta-inner sr">
+      <svg class="cta-radar" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-opacity="0.5"><circle cx="600" cy="200" r="60"/><circle cx="600" cy="200" r="120"/><circle cx="600" cy="200" r="190"/></g>
+      </svg>
+      <h2>Add your phone to the watch.</h2>
+      <p>It's free, it's quiet, and it could be the reason someone gets their car back. Join the Lagos waitlist.</p>
+      <form class="waitlist" onsubmit="return false">
+        <input type="email" placeholder="you@email.com" aria-label="Email">
+        <button class="btn" type="submit">Become a Guardian</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-foot">
+  <div class="site-wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span id="footBrand"></span>
+        <p>A community that watches over every vehicle. Quiet until it matters.</p>
+        <div class="store-badges" style="margin-top:20px">
+          <span class="store-badge soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.5c.1 1-.3 2-1 2.8-.7.8-1.8 1.4-2.8 1.3-.1-1 .4-2 1-2.7.7-.8 1.9-1.4 2.8-1.4zM20.5 17c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.3 3.3-4 3.3-1.5 0-1.9-1-3.9-1-2 0-2.4 1-3.9 1-1.7 0-3-1.7-4-3.1C-.7 16.7-1 11.3 1.5 8.5 2.7 7 4.5 6.2 6 6.2c1.7 0 2.7 1 4 1 1.3 0 2-1 4-1 1.3 0 2.7.7 3.7 2-3.3 1.8-2.7 6.5-1.2 8.8z"/></svg><span><span class="sb-t">Coming soon</span><span class="sb-b">App Store</span></span></span>
+          <span class="store-badge soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.2C3.3 2.5 3.1 3 3.1 3.6v16.8c0 .6.2 1.1.5 1.4l.1.1L13 12.6v-.2L3.7 2.1l-.1.1zM16 15.6l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.6 0 2.2l-3.6 2-.1.1zM14.7 14.3 5.2 23l11.3-6.4-1.8-2.3zM5.2 1 14.7 9.7l1.8-2.3L5.2 1z"/></svg><span><span class="sb-t">Coming soon</span><span class="sb-b">Google Play</span></span></span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a>
+      </div>
+      <div class="foot-col">
+        <h5>Try it</h5>
+        <a href="Trackr Prototype.html">Live demo</a><a href="Trackr Brand.html">Brand &amp; design</a><a href="#get">Join waitlist</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="https://vigla.tech">Vigla</a><a href="mailto:hello@vigla.tech">Contact</a><a href="#get">Become a Guardian</a>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <a class="vigla-link" href="https://vigla.tech"><span id="viglaMark" style="display:inline-flex;width:20px;height:22px"></span>A <b>Vigla</b> company · Lagos, Nigeria</a>
+      <span class="copy">© 2026 Trackr</span>
+    </div>
+  </div>
+</footer>
+
+<!-- app engine (real screens) -->
+<script src="app/icons.js"></script>
+<script src="app/data.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/screens_core.js"></script>
+<script src="app/screens_alert.js"></script>
+<script src="app/site.js"></script>
+</body>
+</html>

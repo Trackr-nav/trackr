@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackr Premium Car Icon System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        #carCanvas {
+            background: #1a1a1a;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #00D9FF;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 60px;
+        }
+
+        .car-showcase {
+            width: 600px;
+            height: 600px;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00D9FF;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        button.active {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: #00D9FF;
+        }
+
+        .layer-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        .layer-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .layer-toggle:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 217, 255, 0.3);
+        }
+
+        .layer-toggle input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .layer-toggle label {
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .specs {
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .spec-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .spec-title {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #00D9FF;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .spec-list {
+            list-style: none;
+            font-size: 11px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .spec-list li::before {
+            content: "→ ";
+            color: #00D9FF;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TRACKR PREMIUM CAR ICON</h1>
+        <p class="subtitle">Interactive · State-Driven · Animation-Ready</p>
+
+        <div class="car-showcase">
+            <canvas id="carCanvas" width="600" height="600"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <div class="control-label">State</div>
+                <div class="button-group">
+                    <button class="state-btn active" data-state="idle">Idle</button>
+                    <button class="state-btn" data-state="active">Active</button>
+                    <button class="state-btn" data-state="alert">Alert</button>
+                    <button class="state-btn" data-state="premium">Premium</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">Animation</div>
+                <div class="button-group">
+                    <button id="animateBtn">Pulse</button>
+                    <button id="rotateBtn">Hyperspeed</button>
+                    <button id="scanBtn">Scan</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="layer-controls">
+            <div class="layer-toggle">
+                <input type="checkbox" id="layer-body" checked>
+                <label for="layer-body">Car Body</label>
+            </div>
+            <div class="layer-toggle">
+                <input type="checkbox" id="layer-windows" checked>
+                <label for="layer-windows">Windows</label>
+            </div>
+            <div class="layer-toggle">
+                <input type="checkbox" id="layer-wheels" checked>
+                <label for="layer-wheels">Wheels</label>
+            </div>
+            <div class="layer-toggle">
+                <input type="checkbox" id="layer-glow" checked>
+                <label for="layer-glow">Optical Glow</label>
+            </div>
+            <div class="layer-toggle">
+                <input type="checkbox" id="layer-trails" checked>
+                <label for="layer-trails">Velocity Trails</label>
+            </div>
+            <div class="layer-toggle">
+                <input type="checkbox" id="layer-ring" checked>
+                <label for="layer-ring">Orbital Ring</label>
+            </div>
+        </div>
+
+        <div class="specs">
+            <div class="spec-card">
+                <div class="spec-title">Component Architecture</div>
+                <ul class="spec-list">
+                    <li>6 independent layers</li>
+                    <li>Fully modular design</li>
+                    <li>Animation-ready structure</li>
+                    <li>Vector-based geometry</li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-title">Interactive States</div>
+                <ul class="spec-list">
+                    <li>Idle: Calm cyan glow</li>
+                    <li>Active: Pulsing green energy</li>
+                    <li>Alert: Red warning mode</li>
+                    <li>Premium: Gold luxury tier</li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-title">Technical Specs</div>
+                <ul class="spec-list">
+                    <li>Dark-mode optimized</li>
+                    <li>Scales: 32px to 4K</li>
+                    <li>Monochrome compatible</li>
+                    <li>60fps animation ready</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('carCanvas');
+        const ctx = canvas.getContext('2d');
+        const centerX = 300;
+        const centerY = 300;
+
+        let currentState = 'idle';
+        let animationTime = 0;
+        let isAnimating = false;
+        let animationType = null;
+        let carPositionX = 0;
+        let carVelocity = 0;
+        let wheelRotation = 0;
+        let isHovering = false;
+
+        const layers = {
+            body: true,
+            windows: true,
+            wheels: true,
+            glow: true,
+            trails: true,
+            ring: true
+        };
+
+        const stateColors = {
+            idle: { primary: '#00D9FF', secondary: '#0088AA', glow: 'rgba(0, 217, 255, 0.4)' },
+            active: { primary: '#00FF88', secondary: '#00AA55', glow: 'rgba(0, 255, 136, 0.5)' },
+            alert: { primary: '#FF3366', secondary: '#AA1144', glow: 'rgba(255, 51, 102, 0.6)' },
+            premium: { primary: '#FFD700', secondary: '#AA8800', glow: 'rgba(255, 215, 0, 0.5)' }
+        };
+
+        function drawCar() {
+            // Fill canvas with dark gray background
+            ctx.fillStyle = '#1a1a1a';
+            ctx.fillRect(0, 0, 600, 600);
+            
+            const colors = stateColors[currentState];
+            const pulse = isAnimating && animationType === 'pulse' ? Math.sin(animationTime * 3) * 0.2 + 1 : 1;
+            const scan = isAnimating && animationType === 'scan' ? (Math.sin(animationTime * 2) + 1) / 2 : 0;
+            
+            // Hyperspeed animation with ease in/out
+            let moveOffset = 0;
+            let speedMultiplier = 1;
+            if (isAnimating && animationType === 'hyperspeed') {
+                const progress = (animationTime % 3) / 3; // 3 second loop
+                
+                // Ease in-out cubic function
+                const easeInOutCubic = (t) => {
+                    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                };
+                
+                const easedProgress = easeInOutCubic(progress);
+                
+                // Move car from left to right and loop
+                moveOffset = (easedProgress * 1200) - 600; // Start off-screen left, end off-screen right
+                
+                // Speed multiplier for blur effect (faster in middle)
+                speedMultiplier = 1 + (Math.sin(progress * Math.PI) * 4);
+                
+                // Spin wheels based on speed
+                wheelRotation += speedMultiplier * 0.3;
+            }
+            
+            // Hover animation - continuous movement
+            if (isHovering && !isAnimating) {
+                carPositionX += carVelocity;
+                carVelocity += 0.2; // Acceleration
+                if (carVelocity > 3) carVelocity = 3; // Max speed
+                wheelRotation += carVelocity * 0.2;
+                
+                // Reset when off screen
+                if (carPositionX > 800) {
+                    carPositionX = -800;
+                }
+            } else if (!isAnimating) {
+                // Reset velocity when not hovering
+                carVelocity *= 0.95;
+                if (Math.abs(carVelocity) < 0.01) carVelocity = 0;
+                if (carPositionX > 0) {
+                    carPositionX -= 5;
+                    if (carPositionX < 0) carPositionX = 0;
+                } else if (carPositionX < 0) {
+                    carPositionX += 5;
+                    if (carPositionX > 0) carPositionX = 0;
+                }
+            }
+
+            ctx.save();
+            ctx.translate(centerX + moveOffset + carPositionX, centerY);
+
+            // Layer 6: Orbital Ring
+            if (layers.ring) {
+                ctx.strokeStyle = colors.secondary;
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([10, 10]);
+                ctx.beginPath();
+                ctx.arc(0, 0, 200 * pulse, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Layer 4: Optical Glow
+            if (layers.glow) {
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 150 * pulse);
+                gradient.addColorStop(0, colors.glow);
+                gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(-300, -300, 600, 600);
+            }
+
+            // Layer 5: Velocity Trails (Motion Blur)
+            if (layers.trails) {
+                const blurIntensity = (isHovering || isAnimating) ? speedMultiplier : 0;
+                
+                if (blurIntensity > 0.5) {
+                    ctx.strokeStyle = colors.primary;
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = 'round';
+
+                    // Horizontal speed lines behind car
+                    for (let i = 0; i < 8; i++) {
+                        const y = -40 + (i * 10);
+                        const length = 40 + (blurIntensity * 30) - (i * 3);
+                        const offsetX = -110 - (blurIntensity * 20);
+                        
+                        const gradient = ctx.createLinearGradient(offsetX, y, offsetX + length, y);
+                        gradient.addColorStop(0, 'rgba(0, 217, 255, 0)');
+                        gradient.addColorStop(1, colors.primary);
+                        
+                        ctx.strokeStyle = gradient;
+                        ctx.globalAlpha = (0.7 - (i * 0.08)) * (blurIntensity / 5);
+                        ctx.beginPath();
+                        ctx.moveTo(offsetX, y);
+                        ctx.lineTo(offsetX + length, y);
+                        ctx.stroke();
+                    }
+                    
+                    // Additional hyperspeed streaks
+                    if (blurIntensity > 2) {
+                        for (let i = 0; i < 4; i++) {
+                            const y = -50 + (i * 35);
+                            const length = 80 + (blurIntensity * 15);
+                            const offsetX = -150 - (blurIntensity * 15);
+                            
+                            const gradient = ctx.createLinearGradient(offsetX, y, offsetX + length, y);
+                            gradient.addColorStop(0, 'rgba(0, 217, 255, 0)');
+                            gradient.addColorStop(0.5, colors.primary);
+                            gradient.addColorStop(1, 'rgba(255, 255, 255, 0.8)');
+                            
+                            ctx.strokeStyle = gradient;
+                            ctx.lineWidth = 2;
+                            ctx.globalAlpha = 0.6;
+                            ctx.beginPath();
+                            ctx.moveTo(offsetX, y);
+                            ctx.lineTo(offsetX + length, y);
+                            ctx.stroke();
+                        }
+                    }
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            // Layer 1: Car Body
+            if (layers.body) {
+                // Create gradient for body
+                const bodyGradient = ctx.createLinearGradient(0, -45, 0, 30);
+                bodyGradient.addColorStop(0, colors.primary);
+                bodyGradient.addColorStop(0.5, colors.secondary);
+                bodyGradient.addColorStop(1, '#0a0a0a');
+                
+                ctx.fillStyle = bodyGradient;
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 3;
+
+                // Main body (sedan profile)
+                ctx.beginPath();
+                ctx.moveTo(-80, 30);
+                ctx.lineTo(-90, 20);
+                ctx.lineTo(-90, -10);
+                ctx.lineTo(-70, -30);
+                ctx.lineTo(-40, -40);
+                ctx.lineTo(0, -42);
+                ctx.lineTo(40, -40);
+                ctx.lineTo(80, -20);
+                ctx.lineTo(90, 0);
+                ctx.lineTo(90, 20);
+                ctx.lineTo(80, 30);
+                ctx.lineTo(-80, 30);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Hood detail lines
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 2;
+                ctx.globalAlpha = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(50, -35);
+                ctx.lineTo(85, -15);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(50, -30);
+                ctx.lineTo(85, -10);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+
+                // Front grille
+                ctx.fillStyle = colors.primary;
+                ctx.globalAlpha = 0.6;
+                ctx.fillRect(82, -12, 7, 18);
+                ctx.globalAlpha = 1;
+                
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(82, -12, 7, 18);
+
+                // Headlights with glow
+                const headlightGlow = ctx.createRadialGradient(88, -8, 0, 88, -8, 8);
+                headlightGlow.addColorStop(0, colors.primary);
+                headlightGlow.addColorStop(1, 'rgba(0, 217, 255, 0)');
+                ctx.fillStyle = headlightGlow;
+                ctx.beginPath();
+                ctx.arc(88, -8, 8, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = colors.primary;
+                ctx.beginPath();
+                ctx.ellipse(88, -8, 4, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                const headlightGlow2 = ctx.createRadialGradient(88, 8, 0, 88, 8, 8);
+                headlightGlow2.addColorStop(0, colors.primary);
+                headlightGlow2.addColorStop(1, 'rgba(0, 217, 255, 0)');
+                ctx.fillStyle = headlightGlow2;
+                ctx.beginPath();
+                ctx.arc(88, 8, 8, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = colors.primary;
+                ctx.beginPath();
+                ctx.ellipse(88, 8, 4, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Taillights
+                ctx.fillStyle = currentState === 'alert' ? '#FF0000' : '#FF3366';
+                ctx.beginPath();
+                ctx.ellipse(-88, -8, 3, 5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(-88, 8, 3, 5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Side mirror
+                const mirrorGradient = ctx.createLinearGradient(30, -42, 40, -42);
+                mirrorGradient.addColorStop(0, colors.secondary);
+                mirrorGradient.addColorStop(1, colors.primary);
+                ctx.fillStyle = mirrorGradient;
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(35, -42, 5, 4, -0.3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Door line
+                ctx.strokeStyle = colors.primary;
+                ctx.globalAlpha = 0.6;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-20, -35);
+                ctx.lineTo(-25, 28);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+            }
+
+            // Layer 2: Windows
+            if (layers.windows) {
+                const windowGradient = ctx.createLinearGradient(0, -40, 0, -25);
+                windowGradient.addColorStop(0, 'rgba(0, 217, 255, 0.3)');
+                windowGradient.addColorStop(1, 'rgba(0, 217, 255, 0.15)');
+                
+                ctx.fillStyle = windowGradient;
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 2;
+
+                // Windshield
+                ctx.beginPath();
+                ctx.moveTo(40, -38);
+                ctx.lineTo(68, -23);
+                ctx.lineTo(68, -35);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Front side window
+                ctx.beginPath();
+                ctx.moveTo(10, -38);
+                ctx.lineTo(35, -38);
+                ctx.lineTo(35, -28);
+                ctx.lineTo(15, -28);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Rear side window
+                ctx.beginPath();
+                ctx.moveTo(-25, -38);
+                ctx.lineTo(5, -38);
+                ctx.lineTo(10, -28);
+                ctx.lineTo(-20, -28);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Rear window
+                ctx.beginPath();
+                ctx.moveTo(-68, -23);
+                ctx.lineTo(-40, -38);
+                ctx.lineTo(-30, -35);
+                ctx.lineTo(-53, -23);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                
+                // Window frame highlights
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 1;
+                ctx.globalAlpha = 0.5;
+                ctx.beginPath();
+                ctx.moveTo(40, -38);
+                ctx.lineTo(10, -38);
+                ctx.lineTo(-25, -38);
+                ctx.lineTo(-40, -38);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+            }
+
+            // Layer 3: Wheels
+            if (layers.wheels) {
+                // Front wheel
+                drawWheel(55, 28, colors, pulse, wheelRotation);
+                // Rear wheel
+                drawWheel(-50, 28, colors, pulse, wheelRotation);
+            }
+
+            // Scan line effect
+            if (animationType === 'scan') {
+                const scanY = -150 + (scan * 300);
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 2;
+                ctx.globalAlpha = 0.6;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(-150, scanY);
+                ctx.lineTo(150, scanY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.globalAlpha = 1;
+
+                // Scan data points
+                ctx.fillStyle = colors.primary;
+                for (let i = 0; i < 3; i++) {
+                    const pointY = scanY + (Math.random() - 0.5) * 20;
+                    const pointX = -100 + (i * 100);
+                    ctx.beginPath();
+                    ctx.arc(pointX, pointY, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            ctx.restore();
+
+            if (isAnimating || isHovering) {
+                animationTime += 0.016;
+                requestAnimationFrame(drawCar);
+            }
+        }
+
+        function drawWheel(x, y, colors, pulse, rotation) {
+            // Shadow under wheel
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+            ctx.beginPath();
+            ctx.ellipse(x, y + 2, 17, 4, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Tire
+            ctx.fillStyle = '#2a2a2a';
+            ctx.strokeStyle = '#1a1a1a';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x, y, 16 * pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Rim outer ring
+            ctx.strokeStyle = colors.primary;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x, y, 12, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Rim inner
+            ctx.fillStyle = colors.secondary;
+            ctx.beginPath();
+            ctx.arc(x, y, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Rim spokes (spinning)
+            ctx.strokeStyle = colors.primary;
+            ctx.lineWidth = 2.5;
+            for (let i = 0; i < 5; i++) {
+                const angle = (i * Math.PI * 2 / 5) + (rotation || 0);
+                ctx.beginPath();
+                ctx.moveTo(x + Math.cos(angle) * 3, y + Math.sin(angle) * 3);
+                ctx.lineTo(x + Math.cos(angle) * 10, y + Math.sin(angle) * 10);
+                ctx.stroke();
+            }
+
+            // Center cap
+            ctx.fillStyle = colors.primary;
+            ctx.beginPath();
+            ctx.arc(x, y, 4, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Center cap highlight
+            ctx.fillStyle = '#ffffff';
+            ctx.globalAlpha = 0.6;
+            ctx.beginPath();
+            ctx.arc(x - 1, y - 1, 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            // Brake disc (inner detail)
+            ctx.strokeStyle = '#ff6600';
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.5;
+            ctx.beginPath();
+            ctx.arc(x, y, 7, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+        }
+
+        // State buttons
+        document.querySelectorAll('.state-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.state-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentState = btn.dataset.state;
+                drawCar();
+            });
+        });
+
+        // Animation buttons
+        document.getElementById('animateBtn').addEventListener('click', () => {
+            isAnimating = true;
+            animationType = 'pulse';
+            animationTime = 0;
+            drawCar();
+            setTimeout(() => { isAnimating = false; drawCar(); }, 3000);
+        });
+
+        document.getElementById('rotateBtn').addEventListener('click', () => {
+            isAnimating = true;
+            animationType = 'hyperspeed';
+            animationTime = 0;
+            carPositionX = 0;
+            wheelRotation = 0;
+            drawCar();
+            setTimeout(() => { 
+                isAnimating = false; 
+                animationType = null;
+                drawCar(); 
+            }, 9000); // 3 loops of 3 seconds each
+        });
+
+        document.getElementById('scanBtn').addEventListener('click', () => {
+            isAnimating = true;
+            animationType = 'scan';
+            animationTime = 0;
+            drawCar();
+            setTimeout(() => { isAnimating = false; drawCar(); }, 3000);
+        });
+
+        // Layer toggles
+        document.querySelectorAll('.layer-toggle input').forEach(input => {
+            input.addEventListener('change', () => {
+                const layerName = input.id.replace('layer-', '');
+                layers[layerName] = input.checked;
+                drawCar();
+            });
+        });
+
+        // Canvas hover effect
+        canvas.addEventListener('mouseenter', () => {
+            isHovering = true;
+            carVelocity = 0;
+            if (!isAnimating) {
+                drawCar();
+            }
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            isHovering = false;
+            if (!isAnimating) {
+                drawCar();
+            }
+        });
+
+        // Initial draw
+        drawCar();
+    </script>
+</body>
+</html>

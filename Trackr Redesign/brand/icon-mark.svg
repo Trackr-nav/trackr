@@ -1,0 +1,7 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trackr mark">
+  <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F03C"></stop><stop offset="1" stop-color="#FF2D6E"></stop></linearGradient></defs>
+  <circle cx="50" cy="46" r="39" fill="none" stroke="url(#m)" stroke-width="2" opacity="0.18"></circle>
+  <path d="M40.76 71.4 A27 27 0 1 1 59.24 71.4" fill="none" stroke="url(#m)" stroke-width="6" stroke-linecap="round"></path>
+  <path d="M43.7 53 L50 87 L56.3 53 Z" fill="url(#m)"></path>
+  <circle cx="50" cy="46" r="7.6" fill="url(#m)"></circle>
+</svg>

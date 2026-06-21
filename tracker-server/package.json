@@ -1,0 +1,19 @@
+{
+  "name": "trackr-gps-server",
+  "version": "1.0.0",
+  "description": "TCP server for GT06 GPS tracker devices — writes location data to Firebase Firestore",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "simulate": "node test/simulator.js",
+    "backfill:public-vehicles:dry": "node scripts/backfill-public-vehicles.js",
+    "backfill:public-vehicles": "node scripts/backfill-public-vehicles.js --apply"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

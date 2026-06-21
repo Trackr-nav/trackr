@@ -1,0 +1,267 @@
+/* ============================================================
+   TRACKR — Design System
+   "Quiet until it matters." Neutral & calm by default; amber is
+   the signal. Signature motif: the open scan-ring (the "gap").
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---- Magenta — primary accent (the everyday "app colour") ---- */
+  --accent-300: #FF6A9C;
+  --accent:     #FF2D6E;   /* primary */
+  --accent-600: #E60060;
+  --accent-glow: rgba(255, 45, 110, 0.34);
+  --accent-soft: rgba(255, 45, 110, 0.14);
+
+  /* ---- Lime — the "live / scan" signature energy ---- */
+  --lime:      #C2F03C;
+  --lime-deep: #9BCC00;
+  --lime-soft: rgba(194, 240, 60, 0.16);
+  --lime-glow: rgba(194, 240, 60, 0.42);
+  --lime-on:   #19230A;    /* dark ink for text on lime fills */
+
+  /* ---- Ember — critical / live-stolen (unchanged personality) ---- */
+  --ember:     #E0371C;
+  --ember-soft: rgba(224, 55, 28, 0.14);
+
+  /* ---- Calm states ---- */
+  --safe:   #2FB37A;      /* secure / recovered */
+  --safe-soft: rgba(47, 179, 122, 0.14);
+
+  /* ---- Back-compat aliases (old amber tokens now map to magenta) ---- */
+  --amber-400: var(--accent-300);
+  --amber-500: var(--accent);
+  --amber-600: var(--accent-600);
+  --amber-glow: var(--accent-glow);
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---- Radii ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 160ms;
+  --normal: 280ms;
+}
+
+/* ===================== DARK (default) ===================== */
+:root, [data-theme="dark"] {
+  --bg:        #0B0B0C;
+  --bg-grad:   #100F11;
+  --surface:   #161618;
+  --card:      #1C1C1F;
+  --card-2:    #232327;
+  --line:      #2A2A2E;
+  --line-soft: rgba(255,255,255,0.07);
+  --text:      #F4F4F1;
+  --text-2:    #A6A6AC;
+  --text-3:    #6E6E76;
+  --inset:     #101012;
+  --scrim:     rgba(8,8,9,0.72);
+  --shadow:    0 12px 40px rgba(0,0,0,0.55);
+  --shadow-sm: 0 4px 16px rgba(0,0,0,0.4);
+  --ring-track: rgba(255,255,255,0.10);
+}
+
+/* ===================== LIGHT ===================== */
+[data-theme="light"] {
+  --bg:        #FBFAF7;
+  --bg-grad:   #F4F2EC;
+  --surface:   #FFFFFF;
+  --card:      #FFFFFF;
+  --card-2:    #F5F3EE;
+  --line:      #E6E3DB;
+  --line-soft: rgba(20,20,22,0.07);
+  --text:      #15161A;
+  --text-2:    #585A62;
+  --text-3:    #8C8E96;
+  --inset:     #F1EFE9;
+  --scrim:     rgba(250,249,246,0.7);
+  --shadow:    0 14px 40px rgba(60,55,45,0.14);
+  --shadow-sm: 0 4px 14px rgba(60,55,45,0.10);
+  --ring-track: rgba(20,20,22,0.10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.t-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.04; }
+.t-title   { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+.t-h       { font-family: var(--font-ui); font-weight: 600; letter-spacing: -0.01em; }
+.t-body    { font-family: var(--font-ui); font-weight: 400; line-height: 1.45; }
+.t-label   { font-family: var(--font-ui); font-weight: 500; }
+.t-mono    { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.02em; }
+.t-eyebrow {
+  font-family: var(--font-ui); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px;
+  color: var(--text-3);
+}
+.muted  { color: var(--text-2); }
+.faint  { color: var(--text-3); }
+.amber  { color: var(--amber-500); }
+
+/* Brand wordmark */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.wordmark .wm-r2 { color: var(--amber-500); }
+
+/* ============================================================
+   THE GAP — signature open scan-ring
+   ============================================================ */
+.gap-ring {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid var(--ring-track);
+  /* the "gap": top-right notch left open, filled amber arc via conic */
+  position: relative;
+}
+.scan {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(from -42deg, var(--lime) 0deg, var(--lime) 252deg, transparent 252deg 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+}
+.scan.spin::before { animation: scan-spin 2.4s linear infinite; }
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 14px 22px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  cursor: pointer;
+  transition: transform var(--fast) var(--ease), background var(--fast), filter var(--fast);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; }
+.btn-amber { background: var(--amber-500); color: #fff; }
+.btn-amber:hover { filter: brightness(1.06); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn-ghost:hover { background: var(--card-2); }
+.btn-fill  { background: var(--text); color: var(--bg); }
+.btn-soft  { background: var(--card-2); color: var(--text); }
+.btn-danger{ background: var(--ember); color: #fff; }
+.btn-block { width: 100%; }
+.btn-lg { padding: 17px 24px; font-size: 16px; }
+.btn-sm { padding: 9px 15px; font-size: 13px; }
+
+/* ============================================================
+   CARDS / SURFACES
+   ============================================================ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.card-inset { background: var(--inset); border: 1px solid var(--line-soft); border-radius: var(--r-md); }
+
+/* status pill */
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-ui); font-weight: 600; font-size: 12px;
+  padding: 5px 11px 5px 9px; border-radius: var(--r-pill);
+  background: var(--card-2); color: var(--text-2);
+  border: 1px solid var(--line-soft);
+}
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.is-active  { color: var(--safe); background: var(--safe-soft); border-color: transparent; }
+.pill.is-parked  { color: var(--text-2); }
+.pill.is-alert   { color: #fff; background: var(--ember); border-color: transparent; }
+.pill.is-amber   { color: var(--amber-500); background: rgba(251,106,30,0.12); border-color: transparent; }
+
+/* chip / filter */
+.chip {
+  font-family: var(--font-ui); font-weight: 500; font-size: 13px;
+  padding: 8px 14px; border-radius: var(--r-pill);
+  background: transparent; color: var(--text-2);
+  border: 1px solid var(--line); cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all var(--fast) var(--ease);
+}
+.chip .ct { font-family: var(--font-mono); font-size: 11px; opacity: 0.7; }
+.chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip.on .ct { opacity: 0.65; }
+
+/* segmented control */
+.seg { display: inline-flex; background: var(--inset); border-radius: var(--r-pill); padding: 4px; gap: 2px; }
+.seg button {
+  font-family: var(--font-ui); font-weight: 600; font-size: 13px; white-space: nowrap;
+  border: none; background: transparent; color: var(--text-2);
+  padding: 8px 16px; border-radius: var(--r-pill); cursor: pointer;
+  transition: all var(--fast) var(--ease);
+}
+.seg button.on { background: var(--card); color: var(--text); box-shadow: var(--shadow-sm); }
+
+/* list row */
+.row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--line-soft);
+}
+.row:last-child { border-bottom: none; }
+
+/* input */
+.field {
+  width: 100%; font-family: var(--font-ui); font-size: 15px;
+  background: var(--inset); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 15px 16px; outline: none;
+  transition: border-color var(--fast);
+}
+.field::placeholder { color: var(--text-3); }
+.field:focus { border-color: var(--amber-500); }
+
+/* data tile */
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; }
+.tile .k { font-family: var(--font-display); font-weight: 600; font-size: 26px; letter-spacing: -0.02em; }
+.tile .l { font-size: 12px; color: var(--text-3); font-weight: 500; margin-top: 2px; }
+
+/* scrollbars hidden inside phone */
+.noscroll::-webkit-scrollbar { display: none; }
+.noscroll { -ms-overflow-style: none; scrollbar-width: none; }

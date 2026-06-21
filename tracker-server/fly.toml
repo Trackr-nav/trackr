@@ -1,0 +1,25 @@
+# Fly.io configuration for Trackr GPS Server
+# Deploy: flyctl deploy --remote-only
+
+app = "trackr-gps-server"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# TCP service for GPS tracker connections
+[[services]]
+  internal_port = 6006
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 6006
+
+[env]
+  TCP_PORT = "6006"
+  FIREBASE_PROJECT_ID = "trackr-fdd84"
+
+# Free tier: shared CPU, 256MB RAM
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

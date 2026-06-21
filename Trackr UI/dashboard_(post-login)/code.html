@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trackr Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622", // Matches the dark slate/blue tone
+                        "surface-dark": "#1a202c", // Slightly lighter for cards
+                        "surface-darker": "#111318", // Deep background
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+<div class="relative min-h-screen flex flex-col pb-24">
+<!-- Global Header -->
+<header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center px-4 py-3 justify-between">
+<div class="flex items-center gap-3">
+<div class="relative group cursor-pointer">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white/10" data-alt="User avatar profile picture showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAoy3u9c4W1QuETgV9HVBD_l0JJatSVMsmrA9v7AJR4f9awx_M8nVG9OowLvnZLNZPV_yNZMJc_2RUexfGBzUlXjf-vCy9e2f8y6fBhdECt-3A6KWEYOfOcdeMe72Zdy4vugCzbk1hN6H02fC-1v8AnIY7ViKCe5eEs84kXjd3WDJTSO3tb-BkveysKBSk5tamD9Xho6Wwh6aGtpeLkTkl1HSA-ZVZ3OXyddMTda9v77hYxpO73JEm4ZaIZwsV4Dwgkq0eMwc5rlNM");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-[#101622]"></div>
+</div>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">radar</span>
+                    Trackr
+                </h1>
+<div class="flex items-center justify-end">
+<button class="relative flex items-center justify-center rounded-full size-10 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">notifications</span>
+<span class="absolute top-2 right-2 flex size-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full size-2.5 bg-primary"></span>
+</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 flex flex-col gap-6 pt-4">
+<!-- Welcome & Status Hero -->
+<section class="px-4">
+<div class="flex flex-col gap-1 mb-4">
+<h2 class="text-gray-500 dark:text-gray-400 text-sm font-medium uppercase tracking-wider">Dashboard</h2>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">Good Evening, Alex.</h3>
+</div>
+<!-- Status Card -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1c1f27] to-[#13161c] shadow-lg border border-gray-200 dark:border-gray-800 p-5">
+<!-- Decor element -->
+<div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+</span>
+<span class="text-green-400 font-bold text-sm tracking-wide">SECURE</span>
+</div>
+<p class="text-white text-xl font-bold leading-tight">All Systems Normal</p>
+<p class="text-gray-400 text-sm">Your fleet is currently monitored and within designated zones.</p>
+</div>
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">verified_user</span>
+</div>
+</div>
+<div class="mt-6">
+<button class="w-full bg-primary hover:bg-blue-600 text-white font-medium py-3 rounded-lg text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20">
+                            Run Diagnostics
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="px-4">
+<div class="grid grid-cols-4 gap-3">
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-gray-100 dark:bg-[#1c1f27] flex items-center justify-center text-slate-700 dark:text-white border border-transparent group-hover:border-primary/50 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary">location_on</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-400">Live Track</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-gray-100 dark:bg-[#1c1f27] flex items-center justify-center text-slate-700 dark:text-white border border-transparent group-hover:border-primary/50 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary">history</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-400">History</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-gray-100 dark:bg-[#1c1f27] flex items-center justify-center text-slate-700 dark:text-white border border-transparent group-hover:border-primary/50 group-hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary">share_location</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-400">Geofence</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="size-14 rounded-2xl bg-red-50 dark:bg-red-900/10 flex items-center justify-center text-red-600 dark:text-red-500 border border-transparent group-hover:border-red-500/50 transition-all">
+<span class="material-symbols-outlined text-2xl">e911_emergency</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-400">Theft</span>
+</button>
+</div>
+</section>
+<!-- Your Vehicles Carousel -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Your Vehicles</h3>
+<button class="text-primary text-sm font-medium hover:text-blue-400">View All</button>
+</div>
+<div class="flex overflow-x-auto pb-4 px-4 gap-4 scrollbar-hide snap-x">
+<!-- Card 1 -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[320px] rounded-2xl bg-white dark:bg-[#1c1f27] shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden flex flex-col">
+<div class="h-40 w-full relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Silver Tesla Model 3 parked in a modern garage" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5PMCwbADzLlW450vL7xVaxEY2HiYjGQxG2RzIuhG4b-wPL7b_7vITgVU1ZTssI1MOvsB16cNMrnIQ4xdck9dC64uYR3g9CgjxlSZMENGrCkLFu5jHuE6RzzdeLMxrdz9dxrcuuDQzuc5MaV1yTETNJ5vBUwYNbhEvljCCIExqvMBEMWkhe5rG3WfJFZ4UjGH8OVhd8OyfJBDccx1-QC2W4t3bJeXta8XvHpTEC0lp2Kx9D9-cw1R2VqkoWmKIM6U7OTIUNiDcCHg");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1c1f27] to-transparent opacity-90"></div>
+<div class="absolute bottom-3 left-4 right-4 flex justify-between items-end">
+<div>
+<h4 class="text-white font-bold text-lg">Tesla Model 3</h4>
+<div class="flex items-center gap-1 text-gray-300 text-xs">
+<span class="material-symbols-outlined text-xs">pin_drop</span>
+<span>123 Main St, Garage</span>
+</div>
+</div>
+<div class="bg-gray-800/80 backdrop-blur-sm px-2 py-1 rounded text-xs text-white font-medium border border-gray-700">
+                                    86% Bat
+                                </div>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-blue-500"></div>
+<span class="text-sm text-slate-600 dark:text-gray-300 font-medium">Parked • 23m ago</span>
+</div>
+<button class="bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-slate-900 dark:text-white p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">near_me</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[320px] rounded-2xl bg-white dark:bg-[#1c1f27] shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden flex flex-col">
+<div class="h-40 w-full relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Black BMW X5 driving on a city highway at night" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpHrTRH6GYTmhgUK04ZJ537VXRG0WNzOUr2XypwuNtYlQFZ-T61-xBblH2sdTOICjPoPROTJozC9L4NR5C9m04Mcv_wwz9xLNSnA_dc8FSb3MpfYAw2bloVBGUGEI6r5Soap-WNyvS8u-MZ3P3PF9ZusyDiJaI51hPhA3UFKN6b1OwIr3uH3MnxEouEf2nCa4j8xtse5r-sOW609khENCxXTjkdWhmRTvK9lxeSDeeq-wKoO01xIKYPWPZEZStC5xSsu-UT4s6dEE");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1c1f27] to-transparent opacity-90"></div>
+<div class="absolute bottom-3 left-4 right-4 flex justify-between items-end">
+<div>
+<h4 class="text-white font-bold text-lg">BMW X5</h4>
+<div class="flex items-center gap-1 text-gray-300 text-xs">
+<span class="material-symbols-outlined text-xs">speed</span>
+<span>Moving • 45mph</span>
+</div>
+</div>
+<div class="bg-primary/90 backdrop-blur-sm px-2 py-1 rounded text-xs text-white font-medium animate-pulse">
+                                    Active
+                                </div>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-green-500"></div>
+<span class="text-sm text-slate-600 dark:text-gray-300 font-medium">I-95 North</span>
+</div>
+<button class="bg-primary hover:bg-blue-600 text-white p-2 rounded-lg transition-colors shadow-lg shadow-blue-900/20">
+<span class="material-symbols-outlined text-xl">near_me</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Premium Banner -->
+<section class="px-4">
+<div class="rounded-xl bg-gradient-to-r from-purple-900 to-indigo-900 p-4 flex items-center justify-between shadow-md border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -mr-10 -mt-10"></div>
+<div class="relative z-10">
+<p class="text-white font-bold text-sm mb-1">Unlock Remote Kill Switch</p>
+<p class="text-indigo-200 text-xs max-w-[200px]">Stop theft instantly with premium security features.</p>
+</div>
+<button class="relative z-10 bg-white text-indigo-900 text-xs font-bold py-2 px-3 rounded shadow-sm hover:bg-gray-100">
+                        Upgrade
+                    </button>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="px-4 flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Recent Activity</h3>
+<div class="flex flex-col rounded-xl bg-white dark:bg-[#1c1f27] border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
+<!-- Item 1 -->
+<div class="p-4 flex gap-4 items-start">
+<div class="mt-1 bg-blue-100 dark:bg-blue-900/30 text-primary p-2 rounded-full shrink-0">
+<span class="material-symbols-outlined text-base">key</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Engine Started</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">BMW X5 • 12:30 PM</p>
+</div>
+<span class="text-xs font-mono text-gray-400">2h ago</span>
+</div>
+<!-- Item 2 -->
+<div class="p-4 flex gap-4 items-start">
+<div class="mt-1 bg-purple-100 dark:bg-purple-900/30 text-purple-500 p-2 rounded-full shrink-0">
+<span class="material-symbols-outlined text-base">login</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Entered "Office" Zone</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">BMW X5 • 08:45 AM</p>
+</div>
+<span class="text-xs font-mono text-gray-400">6h ago</span>
+</div>
+<!-- Item 3 -->
+<div class="p-4 flex gap-4 items-start">
+<div class="mt-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-500 p-2 rounded-full shrink-0">
+<span class="material-symbols-outlined text-base">battery_alert</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Low Battery (12%)</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Tesla Model 3 • Yesterday</p>
+</div>
+<span class="text-xs font-mono text-gray-400">1d ago</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-white/90 dark:bg-[#111318]/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-800 pb-safe pt-2 px-6 z-50">
+<div class="flex justify-between items-center max-w-md mx-auto h-16">
+<a class="flex flex-col items-center gap-1 text-primary w-12" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors w-12" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[10px] font-medium">Map</span>
+</a>
+<!-- Floating Action Button in Nav (Optional Flair) -->
+<div class="relative -top-6">
+<button class="bg-primary hover:bg-blue-600 text-white rounded-full size-14 shadow-lg shadow-blue-500/40 flex items-center justify-center border-4 border-white dark:border-[#111318]">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors w-12" href="#">
+<span class="material-symbols-outlined">garage_home</span>
+<span class="text-[10px] font-medium">Vehicles</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors w-12" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+<!-- Padding for bottom nav visual consistency on mobile -->
+<style>
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</body></html>

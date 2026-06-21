@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Halo Alert branding color -->
+    <color name="halo_gold">#FFB300</color>
+</resources>

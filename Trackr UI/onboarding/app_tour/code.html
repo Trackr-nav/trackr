@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trackr Onboarding</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for subtle animations/gradients if needed */
+        .glass-gradient {
+            background: linear-gradient(180deg, rgba(16, 28, 34, 0) 0%, rgba(16, 28, 34, 0.8) 60%, rgba(16, 28, 34, 1) 100%);
+        }
+        .light-glass-gradient {
+            background: linear-gradient(180deg, rgba(246, 247, 248, 0) 0%, rgba(246, 247, 248, 0.8) 60%, rgba(246, 247, 248, 1) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen p-0 m-0 font-display">
+<!-- Mobile Device Container -->
+<div class="relative flex h-screen w-full max-w-md flex-col overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl sm:rounded-3xl sm:h-[850px] sm:border sm:border-slate-200 dark:sm:border-slate-800">
+<!-- Header / Hero Image Section (60% Height) -->
+<div class="relative h-[60%] w-full shrink-0">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center bg-no-repeat" data-alt="Sleek modern car parked in a dark garage with dramatic lighting highlighting its curves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkj4CXyAx9bBjCQwWjpGv7kKhShwj7xJqBh7QzxXZxQdAB1mjicNrqY2KaFIFqLvd7yE7WbvqXG2f5R0ZsyBN6OOeSbx-x39w5GfX6n5f_ArSea_GGEY1oepAbISqt7l9lV9ZxkfywTwajkaCeW9DZLnqD5hPDlDgF9M3spRl11ThXYqf7KVc8hSNvV_0Ysy2VZqPfG4ZQ1bSZXEmq9ntjoJMY7qFQ7zIQRfhSpxsD4sFg7Ie-lOzUV6tTDQUo0XSGZljlj-XcZg0");'>
+</div>
+<!-- Dark Overlay for text contrast at top -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-transparent pointer-events-none h-32"></div>
+<!-- Skip Button (Top Right) -->
+<div class="absolute top-0 right-0 p-6 z-20">
+<button class="group flex items-center justify-center rounded-full bg-black/20 px-4 py-2 backdrop-blur-md transition hover:bg-black/40">
+<span class="text-sm font-semibold text-white/90 group-hover:text-white">Skip</span>
+</button>
+</div>
+<!-- Gradient fade at the bottom of the image to blend with the sheet -->
+<div class="absolute bottom-0 w-full h-32 dark:hidden light-glass-gradient"></div>
+<div class="absolute bottom-0 w-full h-32 hidden dark:block glass-gradient"></div>
+<!-- Floating Abstract Element (Decoration) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 rounded-full blur-3xl mix-blend-overlay"></div>
+</div>
+<!-- Bottom Content Sheet (40% Height) -->
+<div class="relative z-10 -mt-8 flex flex-1 flex-col rounded-t-[2rem] bg-background-light dark:bg-background-dark px-6 pt-8 pb-6 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.3)]">
+<!-- Step Indicators -->
+<div class="mb-6 flex w-full items-center justify-start gap-2">
+<!-- Active Indicator (Expanded Pill) -->
+<div class="h-2 w-8 rounded-full bg-primary transition-all duration-300"></div>
+<!-- Inactive Indicators -->
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700 transition-all duration-300"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700 transition-all duration-300"></div>
+</div>
+<!-- Text Content -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">search_check</span>
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Know Before You Buy
+                    </h1>
+</div>
+<p class="text-base font-normal leading-relaxed text-slate-600 dark:text-slate-400 pr-4">
+                    Instantly access comprehensive history reports. Check accidents, mileage, and ownership in seconds.
+                </p>
+</div>
+<!-- Spacer to push button to bottom -->
+<div class="flex-grow"></div>
+<!-- Action Area -->
+<div class="mt-4 flex flex-col gap-4">
+<button class="relative flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-base font-bold text-white shadow-lg shadow-primary/25 transition-transform active:scale-[0.98] hover:bg-primary/90">
+<span>Next</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+<!-- Bottom safe area padding for iOS -->
+<div class="h-4 w-full"></div>
+</div>
+</div>
+</body></html>

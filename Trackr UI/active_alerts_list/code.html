@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trackr - Active Alerts</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f2a60d",
+              "primary-dark": "#d48e06",
+              "background-light": "#f8f7f5",
+              "background-dark": "#221c10",
+              "card-dark": "#2f291f", 
+              "card-light": "#ffffff",
+              "text-secondary-dark": "#bab09c",
+              "text-secondary-light": "#6b6b6b",
+            },
+            fontFamily: {
+              "display": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem", 
+              "lg": "0.5rem", 
+              "xl": "0.75rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .pulse-ring {
+            box-shadow: 0 0 0 0 rgba(242, 166, 13, 0.7);
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(242, 166, 13, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(242, 166, 13, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(242, 166, 13, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181611] dark:text-white transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-[#e5e5e5] dark:border-[#3a3224]">
+<div class="flex flex-col">
+<h2 class="text-xl font-extrabold leading-tight tracking-tight">Active Alerts</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+</span>
+<span class="text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wide">Live Feed</span>
+</div>
+</div>
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-200 dark:bg-[#2f291f] text-gray-700 dark:text-white hover:bg-gray-300 dark:hover:bg-[#3d3528] transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">tune</span>
+</button>
+</header>
+<!-- Status & Filters -->
+<div class="flex flex-col gap-2 pt-4 pb-2">
+<!-- Location Meta -->
+<div class="px-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">radar</span>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">Scanning 5km radius of <span class="text-[#181611] dark:text-white font-bold underline decoration-primary decoration-2 underline-offset-2">Downtown</span></p>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 px-4 py-2 overflow-x-auto no-scrollbar mask-linear-fade">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full border border-primary bg-primary/10 pl-3 pr-3 active:scale-95 transition-transform">
+<span class="text-primary text-xs font-bold uppercase tracking-wide">All Alerts</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full border border-gray-300 dark:border-[#3d3528] bg-white dark:bg-[#2f291f] pl-3 pr-3 active:scale-95 transition-transform">
+<span class="text-[#181611] dark:text-white text-xs font-bold">Vehicle Type</span>
+<span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full border border-gray-300 dark:border-[#3d3528] bg-white dark:bg-[#2f291f] pl-3 pr-3 active:scale-95 transition-transform">
+<span class="text-[#181611] dark:text-white text-xs font-bold">Time</span>
+<span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full border border-gray-300 dark:border-[#3d3528] bg-white dark:bg-[#2f291f] pl-3 pr-3 active:scale-95 transition-transform">
+<span class="text-[#181611] dark:text-white text-xs font-bold">Radius</span>
+</button>
+</div>
+</div>
+<!-- Alerts Feed -->
+<div class="flex-1 px-4 pb-24 space-y-5">
+<!-- High Priority Card -->
+<div class="@container animate-[fadeIn_0.3s_ease-out]">
+<div class="relative flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-lg bg-card-light dark:bg-card-dark border-l-4 border-primary">
+<!-- Urgent Badge overlay -->
+<div class="absolute top-3 left-3 z-10 bg-red-600 text-white text-[10px] font-black px-2 py-1 rounded shadow-md uppercase tracking-wider flex items-center gap-1 animate-pulse">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                        Recent Theft
+                    </div>
+<div class="relative w-full aspect-video bg-gray-800">
+<img class="w-full h-full object-cover opacity-90" data-alt="Blue sports car parked on asphalt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByEgG4ltn4GjThM28oTZKCUcPr9AyFLnHsIM8IkAjRR9RWFEo4VwfOb3C5FwxCA_rLDYtb0_9HvFrAvq-NEwKfwv00VLEaT_ARQDl4F51y4M4lQRsacI7c26QNAK7y87dncdf6NrKMsNqeQi1p1I52WdLQoE7zWm4AvurZkcRn3ex28S4vPqMtc0lPHxVQmWQLJnTNEIgYOO-8xxtboF1s41Q2Y79-ghdg82-ywcmFIGPrjHyLdff_mIJWt3kF5Drca92ij7uaKvI"/>
+<div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/80 to-transparent"></div>
+</div>
+<div class="flex flex-col p-4 gap-3">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-2xl font-black text-[#181611] dark:text-white tracking-tight">KJB 9128</h3>
+<p class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark">Blue Chevrolet Corvette • 2023</p>
+</div>
+<div class="text-right">
+<p class="text-red-600 dark:text-red-500 font-bold text-xs uppercase tracking-wide">12 Mins Ago</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark mt-0.5">Stolen</p>
+</div>
+</div>
+<div class="h-px bg-gray-200 dark:bg-[#3d3528] w-full"></div>
+<div class="flex items-start gap-3">
+<div class="mt-0.5 min-w-[20px]">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-[#181611] dark:text-white leading-tight">Near 5th Ave &amp; Broadway</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark mt-0.5">Heading North towards I-95</p>
+</div>
+<div class="h-10 w-10 rounded-lg overflow-hidden border border-gray-600 bg-gray-700 relative">
+<!-- Mini map representation -->
+<img class="w-full h-full object-cover grayscale opacity-60" data-alt="Small map snippet showing city streets" data-location="New York" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgKRrP2PNzZJ3XVcAUvleLoad1AuQjUOHRoOR4ybQp8QM_WTh03OrrqzNlYzSzrakjXXthV261EU5H7pZpmSI-uaAyGp-svLgJ4S45c3uN2EroM8N2bQMStyLGRqhRJKAKz5mc6MK78aXkvi8K8NfqEAcLiCN_PK8_BJNzwd76sjwxM61HDOjCmSsNBzEeSRDPSURNdU6q1UjKytmuIeosYBy3Yqk1arNYuLkXYhT1eBKpxfCtXdmMNh8tDmCCq-cCpxmwGuz0Ip4"/>
+</div>
+</div>
+<div class="flex gap-3 mt-1">
+<button class="flex-1 h-10 flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-[#181611] rounded-lg font-bold text-sm transition-colors shadow-[0_0_15px_rgba(242,166,13,0.3)]">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+                                I SAW THIS
+                            </button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg bg-gray-200 dark:bg-[#3d3528] text-[#181611] dark:text-white hover:bg-gray-300 dark:hover:bg-[#4a4130] transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Standard Card 1 -->
+<div class="@container">
+<div class="flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-sm bg-card-light dark:bg-card-dark border border-gray-200 dark:border-[#3d3528]">
+<div class="flex flex-row p-3 gap-3">
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Silver sedan car side view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_GX6lWDoiz596Fqa1QEKa1t4wmf30Y2SAbgtYR7XPdxFQZteDv_iv_jRUhlvWZL3gxx_F-uwZWk15XaV4zEKaMEJpiPgeG0N5oqqdBCUqaWEd356gTHcfWulopO9fP8z6pkcsDsW7HbIsGheZhB2Dlv_BRZK4yqz60J-Cl-7NlRDMguWYh49gYbr5-YoxA-Z7lz9qHgXFmp_zV_v0SzoQ6GTJNpd9qF1MA6uRGKByrEqWaOTxSsuA5NmTBhSMLrU6kxdeg_tGA_M"/>
+</div>
+<div class="flex flex-col justify-between flex-1 py-1">
+<div>
+<div class="flex justify-between items-start mb-1">
+<span class="text-[10px] font-bold bg-gray-200 dark:bg-[#3d3528] text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded uppercase tracking-wider">Missing</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">45m ago</span>
+</div>
+<h3 class="text-lg font-black text-[#181611] dark:text-white">XYZ 5521</h3>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Silver Honda Civic • 2018</p>
+</div>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[14px]">near_me</span>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark truncate">Last seen in West District</p>
+</div>
+</div>
+</div>
+<div class="px-3 pb-3">
+<button class="w-full h-9 flex items-center justify-center gap-2 bg-gray-100 dark:bg-[#3d3528] text-[#181611] dark:text-white rounded-lg font-bold text-xs hover:bg-gray-200 dark:hover:bg-[#4a4130] transition-colors">
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+</div>
+<!-- Standard Card 2 -->
+<div class="@container">
+<div class="flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-sm bg-card-light dark:bg-card-dark border border-gray-200 dark:border-[#3d3528] opacity-75">
+<div class="flex flex-row p-3 gap-3">
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden relative bg-gray-800">
+<img class="w-full h-full object-cover" data-alt="Red pickup truck front view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPuUfWzdVnsX8RLyjVvbZVhLABllg1nCc1r_6nHNJZPK2yZzBiDGyhipwEVzqpd8aTVJEEZMf0hVmKdjJDsJDuHk6yO81s3vNpz0wYWuBVM6G2qaQqS5cwl-O5HR7z8FA84IY8WAbT0vxF8ESv28kCtvWXEEkODUm17B79QCYQbahT-OPn0DGCTQ7nEW2oxPc8fhw_DbCAZ4FVnDdbZcTpPDpFOtbf6Fa2Ikuu5-0y9tPnzqScosOIaevTyOaNG6mE2rSpx1RpL0w"/>
+</div>
+<div class="flex flex-col justify-between flex-1 py-1">
+<div>
+<div class="flex justify-between items-start mb-1">
+<span class="text-[10px] font-bold bg-gray-200 dark:bg-[#3d3528] text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded uppercase tracking-wider">Stolen</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">2h ago</span>
+</div>
+<h3 class="text-lg font-black text-[#181611] dark:text-white">TRK 9988</h3>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Red Ford F-150 • 2020</p>
+</div>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[14px]">near_me</span>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark truncate">Industrial Park Zone B</p>
+</div>
+</div>
+</div>
+<div class="px-3 pb-3">
+<button class="w-full h-9 flex items-center justify-center gap-2 bg-gray-100 dark:bg-[#3d3528] text-[#181611] dark:text-white rounded-lg font-bold text-xs hover:bg-gray-200 dark:hover:bg-[#4a4130] transition-colors">
+                            VIEW DETAILS
+                        </button>
+</div>
+</div>
+</div>
+<!-- Loading State / End of list -->
+<div class="flex items-center justify-center py-4">
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">You're all caught up</p>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-4 z-30">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-white dark:bg-[#2f291f] text-primary shadow-xl border border-gray-100 dark:border-[#3d3528] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-size: 28px;">map</span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-[#e5e5e5] dark:border-[#3a3224] max-w-md mx-auto">
+<div class="flex justify-around items-center h-[72px] pb-2">
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" data-weight="300">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-primary relative">
+<div class="absolute -top-3 h-1 w-8 rounded-b-full bg-primary shadow-[0_0_10px_rgba(242,166,13,0.5)]"></div>
+<span class="material-symbols-outlined" data-fill="1">notifications_active</span>
+<span class="text-[10px] font-bold">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" data-weight="300">history</span>
+<span class="text-[10px] font-medium">History</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:-translate-y-0.5 transition-transform" data-weight="300">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+</nav>
+</div>
+</body></html>

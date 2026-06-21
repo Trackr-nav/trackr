@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "933707214399",
+    "project_id": "trackr-fdd84",
+    "storage_bucket": "trackr-fdd84.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:933707214399:android:646bbdc02068007cf1128a",
+        "android_client_info": {
+          "package_name": "trackr.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "933707214399-6fpb2c94rue6hjaa1tnajnmckr4b4fkq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "trackr.com",
+            "certificate_hash": "a1b00dcecade6059dda0e488730734b767e7124c"
+          }
+        },
+        {
+          "client_id": "933707214399-9dlc44gd7ucor3minqg42r374ie93d9n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsaHBKCeJidzRcpcz9NVcWjFqItlnZwk0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "933707214399-9dlc44gd7ucor3minqg42r374ie93d9n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "933707214399-9pja81iibkrvrckagbs6otefjlh8n3al.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.trackr10"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

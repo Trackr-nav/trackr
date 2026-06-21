@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Tracked Vehicles - Trackr</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1e2229",
+                        "surface-card": "#282e39",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for the chips to look sleek */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .pin-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 1; }
+            80%, 100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display flex flex-col h-screen overflow-hidden antialiased">
+<!-- Top Navigation Bar -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between z-40 relative">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Profile picture of the user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgBPRhGoVjcHlGweiJadAETsy6cum7ROce-eY7ShTWpW1fbDHK7bwM7mFRTX1eKQ5TSpp8BTPNoygRiYXvL_mBDC1nWewJSwFqt1GRZKVKPAKjPhebHoSlcEDPip1ekoUsdIrdHNmVm0OiYYi_LQ1P4lff-pFpZNv6Fue_TIBP9q7GmbdtDETza4iAMnJ6IctE-LCTaI8P2uKmIbdfCaprXdIKuP0-PpUka08nkWBGbaAdCC67Oi8tHbVHXUSy7JPD9RCnhwBy4y8");'>
+</div>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pl-2">My Tracked Vehicles</h2>
+<div class="flex size-12 items-center justify-end">
+<button class="flex items-center justify-center rounded-lg size-10 bg-primary/10 hover:bg-primary/20 text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="relative flex-1 w-full h-full overflow-hidden bg-surface-dark">
+<!-- Map Layer -->
+<div class="absolute inset-0 z-0 w-full h-full bg-slate-900">
+<!-- Map Background Image -->
+<div class="w-full h-full bg-cover bg-center opacity-80" data-alt="Dark stylized map of a city grid with street layout" data-location="San Francisco" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAo_HcwMIbP5Bhgz3Fr1zFnYMzEXMovHf5hJi1VAZdIS0cg_JhUEJWY7U0FFKp4K1VkxMKXiKvohTqqYS11V8bSs5oEezoGAV3wn-WFNtwNE3eVLjscds_3bdH5tU4jOqH8Zheq-K-3md7oO3JqNeS3wkVF81PHpd1NMnEAH4krQGLxtDCM9u8Qt3FeI7miabJiRqiTBHC7Ew-kbJvwId8jNI5aFM3WqGWLrxD207epvxxbNuH1yZffqxKGkV-Gk3X5dsGvAAWckhs"); filter: grayscale(100%) contrast(120%) brightness(60%);'>
+</div>
+<!-- Map Pins -->
+<!-- Pin 1: Active/Moving (Tesla) -->
+<div class="absolute top-[35%] left-[45%] flex flex-col items-center group cursor-pointer">
+<div class="relative flex items-center justify-center size-12">
+<div class="absolute size-12 rounded-full bg-primary/40 pin-pulse"></div>
+<div class="relative size-4 rounded-full bg-primary border-2 border-white shadow-lg z-10"></div>
+</div>
+<div class="bg-surface-dark px-3 py-1 rounded-full text-xs font-bold text-white shadow-lg mt-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">
+                    Tesla Model 3 • Moving
+                </div>
+</div>
+<!-- Pin 2: Parked (Ford) -->
+<div class="absolute top-[25%] left-[65%] flex flex-col items-center group cursor-pointer">
+<div class="relative flex items-center justify-center size-8">
+<div class="size-4 rounded-full bg-emerald-500 border-2 border-white shadow-lg z-10"></div>
+</div>
+<div class="bg-surface-dark px-3 py-1 rounded-full text-xs font-bold text-white shadow-lg mt-1 opacity-100 transition-opacity whitespace-nowrap border border-white/10">
+                    Ford F-150 • Parked
+                </div>
+</div>
+<!-- Pin 3: Alert (BMW) -->
+<div class="absolute top-[55%] left-[30%] flex flex-col items-center group cursor-pointer">
+<div class="relative flex items-center justify-center size-12">
+<div class="absolute size-12 rounded-full bg-red-500/40 pin-pulse"></div>
+<div class="relative size-4 rounded-full bg-red-500 border-2 border-white shadow-lg z-10"></div>
+</div>
+</div>
+</div>
+<!-- Top Overlay: Status Chips -->
+<div class="absolute top-4 left-0 right-0 z-10">
+<div class="flex gap-3 px-4 overflow-x-auto no-scrollbar pb-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white pl-3 pr-4 shadow-lg shadow-primary/20 ring-2 ring-primary/50">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+<p class="text-sm font-bold leading-normal">3 Active</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-card/90 backdrop-blur-md border border-white/10 pl-3 pr-4 shadow-lg hover:bg-surface-card transition-colors">
+<span class="material-symbols-outlined text-[20px] text-emerald-400">near_me</span>
+<p class="text-white text-sm font-medium leading-normal">1 Moving</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-card/90 backdrop-blur-md border border-white/10 pl-3 pr-4 shadow-lg hover:bg-surface-card transition-colors">
+<span class="material-symbols-outlined text-[20px] text-red-400">warning</span>
+<p class="text-white text-sm font-medium leading-normal">1 Alert</p>
+</button>
+</div>
+</div>
+<!-- Right Side Controls -->
+<div class="absolute right-4 top-24 z-10 flex flex-col gap-3">
+<div class="flex flex-col gap-0.5 shadow-lg rounded-lg overflow-hidden">
+<button class="flex size-10 items-center justify-center bg-surface-card/90 backdrop-blur-md hover:bg-surface-card text-white border-b border-white/5">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+<button class="flex size-10 items-center justify-center bg-surface-card/90 backdrop-blur-md hover:bg-surface-card text-white">
+<span class="material-symbols-outlined text-[24px]">remove</span>
+</button>
+</div>
+<button class="flex size-10 items-center justify-center rounded-lg bg-surface-card/90 backdrop-blur-md hover:bg-surface-card shadow-lg text-primary">
+<span class="material-symbols-outlined text-[24px]">my_location</span>
+</button>
+</div>
+<!-- FAB (Floating Action Button) -->
+<!-- Positioned relative to the bottom sheet -->
+<div class="absolute bottom-[48%] right-4 z-20">
+<button class="flex size-14 items-center justify-center rounded-full bg-red-600 shadow-[0_4px_12px_rgba(220,38,38,0.4)] text-white hover:bg-red-700 transition-colors">
+<span class="material-symbols-outlined text-[28px]">gshield</span>
+</button>
+</div>
+<!-- Bottom Sheet -->
+<!-- Using a fixed height for demonstration, representing a partially expanded sheet -->
+<div class="absolute bottom-0 left-0 right-0 z-30 h-[46%] bg-background-light dark:bg-surface-dark rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.3)] flex flex-col border-t border-white/5">
+<!-- Handle -->
+<div class="flex-none pt-3 pb-1 flex justify-center w-full cursor-grab active:cursor-grabbing">
+<div class="h-1.5 w-12 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+</div>
+<!-- Search Bar -->
+<div class="flex-none px-4 py-3">
+<label class="flex flex-col h-12">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-white dark:bg-surface-card border border-slate-200 dark:border-transparent focus-within:border-primary transition-colors">
+<div class="text-slate-400 flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 bg-transparent border-none text-slate-900 dark:text-white focus:outline-0 focus:ring-0 placeholder:text-slate-400 text-base font-normal leading-normal px-0" placeholder="Search vehicle or VIN..."/>
+<div class="text-slate-400 flex items-center justify-center pr-3">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Vehicle List -->
+<div class="flex-1 overflow-y-auto px-4 pb-6 space-y-3">
+<!-- Card 1: Active -->
+<div class="flex items-center gap-4 p-3 bg-white dark:bg-surface-card rounded-lg border border-transparent hover:border-primary/30 transition-colors cursor-pointer shadow-sm">
+<div class="size-12 shrink-0 rounded-lg bg-cover bg-center" data-alt="Tesla Model 3 silver car thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBebJdisMVogmHJSBLAxzPwTOHZPqRZ18V7TZyI9t6tDbfaXl563O5geh2bBuJszQmHsKVFc872-G8YJ024K2-0HsVxrEax1F6lEyeMgOatDZLCRk9-cKPskO--lkFthFbJyX-u3SpJlMA2jQXQXDr-2BNogCJIW9GIBryV3biRLHdIQ1zlEAVXCve8FKHimvo2fOJHym1Id6ABiaP5ATccFm4HUWbgyg_iRZaglsAc-1BFLNQCRejU8pxxqvPIYyyNssE-a97geiU");'>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold truncate">Tesla Model 3</h3>
+<span class="text-primary text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 flex items-center gap-1">
+<span class="block size-1.5 rounded-full bg-primary animate-pulse"></span>
+                                Moving
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">2NCS892 • Last trip 5m ago</p>
+<div class="flex items-center gap-3 mt-1.5">
+<div class="flex items-center gap-1 text-emerald-500">
+<span class="material-symbols-outlined text-[16px]">battery_5_bar</span>
+<span class="text-[10px] font-medium">85%</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Parked -->
+<div class="flex items-center gap-4 p-3 bg-white dark:bg-surface-card rounded-lg border border-transparent hover:border-primary/30 transition-colors cursor-pointer shadow-sm opacity-90">
+<div class="size-12 shrink-0 rounded-lg bg-cover bg-center" data-alt="Ford F-150 black truck thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByiZpOtFlEMG_vf3ATwAj-wS01DAJlHuWP4zwMUcj8w9NFIh7lG_mKz41GpPEoNA7MQ8mgy7JXu5-inOHPYewaAsAumKqOuEtWnGk8ynxi46AErmRPc8TDig4NJOt2Q7YL_0j69rG8V9bXbPpSWBS2E14PoHaFbHRvKgUqOJz73dCM5IAH805f_dXYTO_TTMiwwJ67Ahqj5I4YW14ocZu5Hc6U__gWwdaDQ8hcBJHoRioOAXqss76jPZ6z40-Xo5OutYLJQc3Cook");'>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold truncate">Ford F-150</h3>
+<span class="text-emerald-500 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/10">
+                                Parked
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">L88-392 • 24km today</p>
+<div class="flex items-center gap-3 mt-1.5">
+<div class="flex items-center gap-1 text-emerald-500">
+<span class="material-symbols-outlined text-[16px]">battery_full</span>
+<span class="text-[10px] font-medium">92%</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Alert -->
+<div class="flex items-center gap-4 p-3 bg-white dark:bg-surface-card rounded-lg border border-red-500/30 hover:border-red-500/60 transition-colors cursor-pointer shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-red-500"></div>
+<div class="size-12 shrink-0 rounded-lg bg-cover bg-center ml-1" data-alt="BMW M4 blue car thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLO2I5GOCkbV9l0r3C_F2Cwq1JxJ-rLC2x7WPLr35urEdt35k9__hVZ5NfXZyZin9j484lmxDsCbfVczkW2y7t5UvdlgL6nPWOuxXxj7eIUni9I09a2Q_srE3ubPbB4_wDu-fxGP7VpEarHTqcGAk5veHsF1WOxTJqK3tUMh0EzTGpm6Ilz5_ZqqZKS5CrM2UmymD8NarQsplnxfMrv69kNEQjTVvpfoWa4VIWfxcKMPOFSaJml-m1GDI2DW7ItKgS1HPh2EZU4wI");'>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold truncate">BMW M4</h3>
+<span class="text-red-500 text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/10 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                Alert
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">X77-900 • Unauth. Motion</p>
+<div class="flex items-center gap-3 mt-1.5">
+<div class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-[16px]">battery_3_bar</span>
+<span class="text-[10px] font-medium">45%</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt_2_bar</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4: Inactive -->
+<div class="flex items-center gap-4 p-3 bg-white dark:bg-surface-card rounded-lg border border-transparent hover:border-primary/30 transition-colors cursor-pointer shadow-sm opacity-60">
+<div class="size-12 shrink-0 rounded-lg bg-slate-700 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">motorcycle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold truncate">Ducati Monster</h3>
+<span class="text-slate-500 text-xs font-bold px-2 py-0.5 rounded-full bg-slate-500/10">
+                                Offline
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">MC-229 • Garage</p>
+<div class="flex items-center gap-3 mt-1.5">
+<div class="flex items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined text-[16px]">battery_0_bar</span>
+<span class="text-[10px] font-medium">--</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

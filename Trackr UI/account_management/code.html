@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account Management - Trackr</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "surface-dark": "#1c2a32", // Custom surface color for cards
+                        "surface-input": "#283339", // Input field background from examples
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283339;
+            border-radius: 4px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #13a4ec;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13a4ec;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary/30">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto overflow-x-hidden pb-10">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800">
+<button class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Account</h2>
+<button class="text-primary font-semibold text-base px-2 hover:opacity-80 transition-opacity">
+                Save
+            </button>
+</header>
+<!-- ProfileHeader -->
+<div class="flex flex-col items-center pt-8 pb-6 px-4">
+<div class="relative group cursor-pointer">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-28 w-28 ring-4 ring-surface-dark shadow-xl" data-alt="Portrait of a smiling user against a blurred background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAh90UQEjViXlMna1yDZ9iCrJulVidwowwk2kbQwZqhUsfZowmUljpqGRN4Z16LR9qtYgTSKoliFJmvwcEZ6sVgG5ojXWp_Z7ZGsu2SMN6ajDRzi43lb8dVjQqFhwSaw5003uToGQEVJPyGxqD8V62apJkhKy-cGpzlpK9PNMayVV1zfHc8y-vhyuPOnWYxv5at8tWNzmn5rCHD_aDLqdQ_FEu5pFv74m4RdA-U4Cy3uT0VWDypqRAvPTDumJkBJlHrdeiene3z_vs");'>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-2 ring-4 ring-background-dark flex items-center justify-center shadow-lg transition-transform transform group-hover:scale-110">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col items-center">
+<h1 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight">Alex Driver</h1>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Verified Member</p>
+</div>
+</div>
+</div>
+<!-- Section: Personal Info -->
+<div class="px-4 mt-2">
+<h3 class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-3 px-1">Profile Details</h3>
+<div class="flex flex-col gap-4">
+<!-- First Name -->
+<div class="flex flex-col">
+<label class="text-slate-700 dark:text-slate-200 text-sm font-medium mb-1.5 ml-1">First Name</label>
+<input class="w-full rounded-xl border-none bg-white dark:bg-surface-input text-slate-900 dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base shadow-sm transition-all" type="text" value="Alex"/>
+</div>
+<!-- Last Name -->
+<div class="flex flex-col">
+<label class="text-slate-700 dark:text-slate-200 text-sm font-medium mb-1.5 ml-1">Last Name</label>
+<input class="w-full rounded-xl border-none bg-white dark:bg-surface-input text-slate-900 dark:text-white h-12 px-4 focus:ring-2 focus:ring-primary placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base shadow-sm transition-all" type="text" value="Driver"/>
+</div>
+<!-- Email (Read Only / Special Action) -->
+<div class="flex flex-col">
+<label class="text-slate-700 dark:text-slate-200 text-sm font-medium mb-1.5 ml-1">Email</label>
+<div class="relative flex items-center">
+<input class="w-full rounded-xl border-none bg-white dark:bg-surface-input text-slate-500 dark:text-slate-400 h-12 px-4 pr-12 focus:ring-2 focus:ring-primary text-base shadow-sm cursor-default" readonly="" type="email" value="alex.driver@example.com"/>
+<button class="absolute right-3 p-1 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="h-px bg-slate-200 dark:bg-slate-800 w-full my-8"></div>
+<!-- Section: Security -->
+<div class="px-4">
+<h3 class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-3 px-1">Security</h3>
+<div class="flex flex-col bg-white dark:bg-surface-input rounded-xl overflow-hidden shadow-sm">
+<!-- Change Password -->
+<button class="flex items-center justify-between w-full p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-colors group text-left border-b border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white text-base font-medium">Password</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Last changed 3 months ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+<!-- Face ID Toggle -->
+<div class="flex items-center justify-between w-full p-4 border-b border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-purple-500/20 text-purple-400">
+<span class="material-symbols-outlined text-[18px]">face</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium">Face ID Login</p>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 dark:border-[#283339] appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:border-primary" id="faceid-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-200 dark:bg-slate-700 cursor-pointer transition-colors duration-300 checked:bg-primary" for="faceid-toggle"></label>
+</div>
+</div>
+<!-- 2FA Toggle -->
+<div class="flex items-center justify-between w-full p-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-green-500/20 text-green-400">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white text-base font-medium">Two-Factor Auth</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Enabled via SMS</p>
+</div>
+</div>
+<!-- Toggle Switch Checked State -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 dark:border-[#283339] appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:border-primary" id="2fa-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-200 dark:bg-slate-700 cursor-pointer transition-colors duration-300 checked:bg-primary" for="2fa-toggle"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Danger Zone -->
+<div class="px-4 mt-8">
+<h3 class="text-red-500/80 text-xs font-bold uppercase tracking-wider mb-3 px-1">Danger Zone</h3>
+<div class="flex flex-col bg-red-500/10 dark:bg-red-900/10 rounded-xl overflow-hidden border border-red-500/20">
+<button class="flex items-center justify-between w-full p-4 hover:bg-red-500/10 transition-colors group text-left">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-red-500/20 text-red-500">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</div>
+<p class="text-red-600 dark:text-red-400 text-base font-medium">Delete Account</p>
+</div>
+<span class="material-symbols-outlined text-red-400/50">chevron_right</span>
+</button>
+</div>
+<p class="text-slate-400 dark:text-slate-500 text-xs mt-3 px-1 text-center">
+                Version 2.4.1 (Build 2023)
+            </p>
+</div>
+</div>
+</body></html>

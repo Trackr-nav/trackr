@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackr — Brand &amp; Design System</title>
+<link rel="stylesheet" href="assets/trackr.css">
+<style>
+  body { background:
+      radial-gradient(120% 70% at 85% -5%, rgba(255,45,110,0.08), transparent 45%),
+      #0d0d0f; color: #ececed; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; position: sticky; top: 0; background: linear-gradient(#0d0d0f, rgba(13,13,15,.85)); backdrop-filter: blur(8px); z-index: 20; }
+  .topbar .brand { display: flex; align-items: center; gap: 12px; }
+  .topbar a { color: var(--amber-500); text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+
+  section { padding: 56px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 34px; }
+  .sec-num { font-family: var(--font-mono); font-size: 13px; color: var(--amber-500); }
+  .sec-title { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .sec-sub { color: #8c8c92; font-size: 14px; margin-left: auto; max-width: 360px; text-align: right; line-height: 1.5; }
+
+  /* hero */
+  .hero { padding: 70px 0 40px; text-align: center; }
+  .hero .mark-xl { display: inline-grid; place-items: center; filter: drop-shadow(0 10px 40px var(--amber-glow)); }
+  .hero h1 { font-family: var(--font-display); font-size: 46px; font-weight: 500; letter-spacing: .34em; margin: 26px 0 0 .34em; }
+  .hero h1 .r2 { color: var(--amber-500); }
+  .hero .concept { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: #d6d6d9; margin-top: 18px; }
+  .hero .concept b { color: var(--amber-500); font-weight: 500; }
+  .hero .lede { color: #8c8c92; max-width: 540px; margin: 16px auto 0; line-height: 1.6; font-size: 15px; }
+
+  .grid { display: grid; gap: 18px; }
+  .panel { background: #161618; border: 1px solid #242428; border-radius: 20px; padding: 26px; }
+  .panel-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6c6c72; margin-bottom: 14px; }
+
+  /* icon showcase */
+  .icon-stage { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .icon-hero { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; background: radial-gradient(circle at 50% 40%, #1b1410, #121214); border-radius: 20px; padding: 40px; border: 1px solid #242428; }
+  .ic-app { border-radius: 23%; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .ic-sizes { display: flex; align-items: flex-end; gap: 16px; }
+  .ic-sizes img { border-radius: 23%; }
+  .ic-onbg { display: flex; gap: 14px; flex-wrap: wrap; }
+  .ic-chip { width: 60px; height: 60px; border-radius: 23%; display: grid; place-items: center; }
+  .gap-note { display: flex; gap: 16px; align-items: center; }
+  .gap-note .big { font-family: var(--font-display); font-size: 40px; color: var(--amber-500); }
+
+  /* color */
+  .ramp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .swatch { border-radius: 14px; height: 92px; border: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; }
+  .swatch .hex { font-family: var(--font-mono); font-size: 11px; }
+  .swatch .nm { font-size: 12px; font-weight: 600; margin-top: 2px; }
+  .scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .scale .s { height: 64px; border-radius: 10px; border: 1px solid rgba(255,255,255,.07); position: relative; }
+  .scale .s span { position: absolute; bottom: 6px; left: 8px; font-family: var(--font-mono); font-size: 9.5px; color: rgba(255,255,255,.5); }
+
+  /* type */
+  .type-row { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.06); display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: baseline; }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta { font-size: 12px; color: #8c8c92; }
+  .type-meta b { display: block; color: #ececed; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .specimen-display { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+  .specimen-ui { font-family: var(--font-ui); font-size: 19px; }
+  .specimen-mono { font-family: var(--font-mono); font-size: 18px; letter-spacing: .02em; }
+
+  /* components */
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .comp-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .demo-tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  footer { padding: 50px 0 70px; text-align: center; color: #6c6c72; font-size: 13px; border-top: 1px solid rgba(255,255,255,.06); }
+  footer a { color: var(--amber-500); text-decoration: none; font-weight: 600; }
+  @media (max-width: 760px){ .icon-stage,.comp-grid{grid-template-columns:1fr;} .ramp{grid-template-columns:repeat(2,1fr);} .scale{grid-template-columns:repeat(3,1fr);} .sec-sub{display:none;} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F03C"/><stop offset="1" stop-color="#FF2D6E"/></linearGradient></defs></svg>
+<div class="topbar wrap" style="max-width:none;">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+    <div class="brand" id="brandMark"></div>
+    <a href="Trackr Prototype.html">Open the prototype →</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="mark-xl" id="heroMark"></div>
+    <h1>T<span style="letter-spacing:.34em">RACK</span><span class="r2">R</span></h1>
+    <div class="concept">Quiet until it <b>matters.</b></div>
+    <p class="lede">A community stolen-vehicle alert network. Calm and neutral in everyday use — the interface lights up only the moment something needs you. Two signal colours that only work together, one signature shape, two themes.</p>
+  </div>
+
+  <!-- IDEA -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">The signature — “the gap”</span>
+      <span class="sec-sub">An open scan-ring with a deliberate break. Radar, locator, and a literal gap — the idea made into a shape.</span></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr;">
+      <div class="panel">
+        <div class="panel-label">The mark</div>
+        <div style="display:grid;place-items:center;padding:18px 0;" id="gapBig"></div>
+        <p style="color:#9a9aa0;font-size:13.5px;line-height:1.6;margin:0;">A pulse node, a locator tail, and a scan-ring left open at the bottom — the tail passes straight through the gap.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Where it recurs</div>
+        <div style="display:flex;flex-direction:column;gap:16px;padding:8px 0;">
+          <div class="gap-note"><span class="scan spin" style="width:42px;height:42px"></span><span style="color:#9a9aa0;font-size:13px">Status &amp; loading rings</span></div>
+          <div class="gap-note"><span class="big">◠</span><span style="color:#9a9aa0;font-size:13px">The live broadcast radar</span></div>
+          <div class="gap-note"><span style="width:42px;height:42px;border-radius:50%;border:2px solid var(--amber-500);border-right-color:transparent;display:inline-block"></span><span style="color:#9a9aa0;font-size:13px">Guardian avatar rings</span></div>
+        </div>
+      </div>
+      <div class="panel" style="background:linear-gradient(150deg,#1c130c,#141214);">
+        <div class="panel-label">Two emotional states</div>
+        <div style="display:flex;flex-direction:column;gap:12px;padding:8px 0;">
+          <div style="display:flex;align-items:center;gap:12px;"><span class="pill"><span class="dot"></span>Calm</span><span style="color:#9a9aa0;font-size:13px">neutral, spacious, quiet</span></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span class="pill is-alert"><span class="dot"></span>Alert</span><span style="color:#9a9aa0;font-size:13px">the Flare takes the whole screen</span></div>
+        </div>
+        <p style="color:#9a9aa0;font-size:13px;line-height:1.6;margin:14px 0 0;">Colour is rationed on purpose. When you see the Flare, it means something.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Logo &amp; app icon</span>
+      <span class="sec-sub">One monogram that works as an app icon at 16px and as a hero at any size. Dark by default, magenta for alert contexts.</span></div>
+    <div class="icon-stage">
+      <div class="icon-hero">
+        <img class="ic-app" src="brand/app-icon-dark.svg" width="150" height="150" alt="Trackr app icon">
+        <img class="ic-app" src="brand/app-icon-amber.svg" width="150" height="150" alt="Trackr app icon alert">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div class="panel">
+          <div class="panel-label">Scales cleanly</div>
+          <div class="ic-sizes">
+            <img src="brand/app-icon-dark.svg" width="76" height="76">
+            <img src="brand/app-icon-dark.svg" width="52" height="52">
+            <img src="brand/app-icon-dark.svg" width="36" height="36">
+            <img src="brand/app-icon-dark.svg" width="24" height="24">
+            <img src="brand/app-icon-dark.svg" width="16" height="16">
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-label">Holds on any surface</div>
+          <div class="ic-onbg">
+            <span class="ic-chip" style="background:#fff;"><img src="brand/icon-mark.svg" width="40" height="40"></span>
+            <span class="ic-chip" style="background:#0b0b0c;border:1px solid #242428;"><img src="brand/icon-mark.svg" width="40" height="40"></span>
+            <span class="ic-chip" style="background:linear-gradient(135deg,#2a6fdb,#7a3df2);"><img src="brand/icon-mark.svg" width="40" height="40"></span>
+            <span class="ic-chip" style="background:var(--amber-500);"><img src="brand/app-icon-amber.svg" width="60" height="60" style="border-radius:23%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Colour</span>
+      <span class="sec-sub">Two ownable hues that only ever appear together — lime for the live scan, magenta for action and the Flare. Ember alone carries true danger.</span></div>
+
+    <div class="panel-label">Magenta — primary accent &amp; the Flare</div>
+    <div class="ramp" style="margin-bottom:24px;">
+      <div class="swatch" style="background:#FF6A9C;color:#3a0017;"><span class="hex">#FF6A9C</span><span class="nm">Magenta 300</span></div>
+      <div class="swatch" style="background:#FF2D6E;color:#fff;"><span class="hex">#FF2D6E</span><span class="nm">Magenta 500 · primary</span></div>
+      <div class="swatch" style="background:#E60060;color:#fff;"><span class="hex">#E60060</span><span class="nm">Magenta 600</span></div>
+      <div class="swatch" style="background:linear-gradient(135deg,#C2F03C,#FF2D6E);color:#19230a;"><span class="hex">lime → magenta</span><span class="nm">Signature gradient</span></div>
+    </div>
+
+    <div class="panel-label">Lime — the live / scan signature</div>
+    <div class="ramp" style="margin-bottom:24px;">
+      <div class="swatch" style="background:#DBFA6E;color:#1a2406;"><span class="hex">#DBFA6E</span><span class="nm">Lime bright</span></div>
+      <div class="swatch" style="background:#C2F03C;color:#1a2406;"><span class="hex">#C2F03C</span><span class="nm">Lime · scan</span></div>
+      <div class="swatch" style="background:#9BCC00;color:#fff;"><span class="hex">#9BCC00</span><span class="nm">Lime deep</span></div>
+      <div class="swatch" style="background:#19230A;color:#C2F03C;"><span class="hex">#19230A</span><span class="nm">Ink on lime</span></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <div class="panel-label">Neutrals — dark</div>
+        <div class="scale">
+          <div class="s" style="background:#0B0B0C;"><span>900</span></div>
+          <div class="s" style="background:#161618;"><span>800</span></div>
+          <div class="s" style="background:#1C1C1F;"><span>700</span></div>
+          <div class="s" style="background:#2A2A2E;"><span>600</span></div>
+          <div class="s" style="background:#6E6E76;"><span>400</span></div>
+          <div class="s" style="background:#F4F4F1;"><span style="color:rgba(0,0,0,.5)">text</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="panel-label">Neutrals — light</div>
+        <div class="scale">
+          <div class="s" style="background:#FBFAF7;"><span style="color:rgba(0,0,0,.45)">paper</span></div>
+          <div class="s" style="background:#FFFFFF;"><span style="color:rgba(0,0,0,.45)">surface</span></div>
+          <div class="s" style="background:#F1EFE9;"><span style="color:rgba(0,0,0,.45)">sunken</span></div>
+          <div class="s" style="background:#E6E3DB;"><span style="color:rgba(0,0,0,.45)">line</span></div>
+          <div class="s" style="background:#8C8E96;"><span>muted</span></div>
+          <div class="s" style="background:#15161A;"><span>text</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ramp" style="grid-template-columns:1fr 1fr;margin-top:24px;">
+      <div class="swatch" style="background:#2FB37A;color:#04140d;"><span class="hex">#2FB37A</span><span class="nm">Safe · secured / recovered</span></div>
+      <div class="swatch" style="background:#E0371C;color:#fff;"><span class="hex">#E0371C</span><span class="nm">Ember · live stolen alert</span></div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Type</span>
+      <span class="sec-sub">A technical display face, a warm neutral UI face, and a mono for the data that has to be exact — plates, VINs, coordinates.</span></div>
+    <div class="panel">
+      <div class="type-row">
+        <div class="type-meta"><b>Space Grotesk</b>Display · 500/600<br>Headlines, numbers, wordmark</div>
+        <div class="specimen-display">Stolen vehicle passing near you</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>Hanken Grotesk</b>UI · 400–600<br>Body, labels, buttons</div>
+        <div class="specimen-ui">Report a vehicle and every Trackr nearby quietly scans for it.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><b>JetBrains Mono</b>Data · 500<br>Plates, VIN, coordinates</div>
+        <div class="specimen-mono">EVX-001-NG · 5YJ3E1EA7PF441920 · 6.4541, 3.3947</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Components</span>
+      <span class="sec-sub">Pill-shaped, generous radii, hairline borders. Built once in the system, themed automatically.</span></div>
+    <div class="comp-grid">
+      <div class="panel">
+        <div class="panel-label">Buttons</div>
+        <div class="comp-row" style="margin-bottom:12px;">
+          <button class="btn btn-amber">Broadcast</button>
+          <button class="btn btn-fill">Continue</button>
+          <button class="btn btn-ghost">Live map</button>
+        </div>
+        <div class="comp-row">
+          <button class="btn btn-soft btn-sm">Open</button>
+          <button class="btn btn-danger btn-sm">Spotted</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Status</div>
+        <div class="comp-row" style="margin-bottom:12px;">
+          <span class="pill is-active"><span class="dot"></span>Active</span>
+          <span class="pill is-parked"><span class="dot"></span>Parked</span>
+          <span class="pill is-alert"><span class="dot"></span>Stolen</span>
+          <span class="pill is-amber"><span class="dot"></span>Broadcasting</span>
+        </div>
+        <div class="comp-row">
+          <button class="chip on">All <span class="ct">4</span></button>
+          <button class="chip">Active <span class="ct">2</span></button>
+          <span class="seg"><button class="on">Plate</button><button>VIN</button></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Data tiles</div>
+        <div class="demo-tiles">
+          <div class="tile"><div class="k">412<span style="font-size:13px;color:var(--text-3)">mi</span></div><div class="l">This week</div></div>
+          <div class="tile"><div class="k" style="color:var(--safe)">92<span style="font-size:13px;color:var(--text-3)">%</span></div><div class="l">Recovered</div></div>
+          <div class="tile"><div class="k" style="color:var(--ember)">2</div><div class="l">Alerts</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Input &amp; ring</div>
+        <div style="display:flex;gap:14px;align-items:center;">
+          <input class="field" placeholder="Search vehicles…" style="flex:1;">
+          <span class="scan spin" style="width:44px;height:44px;flex:none;"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Trackr design system · <a href="Trackr Prototype.html">open the interactive prototype</a><br>
+    <span style="opacity:.6">Quiet until it matters.</span>
+  </footer>
+
+</div>
+
+<script>
+  const mark = (s) => `<span style="display:inline-grid;place-items:center;width:${s}px;height:${s}px"><svg viewBox="0 0 100 100" width="${s}" height="${s}"><circle cx="50" cy="46" r="39" fill="none" stroke="url(#tgrad)" stroke-width="2" opacity="0.16"/><path d="M40.76 71.4 A27 27 0 1 1 59.24 71.4" fill="none" stroke="url(#tgrad)" stroke-width="6" stroke-linecap="round"/><path d="M43.7 53 L50 87 L56.3 53 Z" fill="url(#tgrad)"/><circle cx="50" cy="46" r="7.6" fill="url(#tgrad)"/></svg></span>`;
+  const wm = (s) => `<span class="wordmark" style="font-size:${s}px;color:#fff">T<span style="letter-spacing:.42em">RACK</span><span class="wm-r2">R</span></span>`;
+  document.getElementById('brandMark').innerHTML = mark(30) + wm(17);
+  document.getElementById('heroMark').innerHTML = mark(120);
+  document.getElementById('gapBig').innerHTML = mark(130);
+</script>
+</body>
+</html>

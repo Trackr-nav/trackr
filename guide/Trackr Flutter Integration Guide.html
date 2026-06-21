@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackr — Flutter Integration Guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="page cover">
+  <div class="cover-mark">
+    <svg viewBox="0 0 100 100" aria-label="Trackr mark">
+      <defs><linearGradient id="cm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F03C"/><stop offset="1" stop-color="#FF2D6E"/></linearGradient></defs>
+      <circle cx="50" cy="46" r="39" fill="none" stroke="url(#cm)" stroke-width="2" opacity="0.18"/>
+      <path d="M40.76 71.4 A27 27 0 1 1 59.24 71.4" fill="none" stroke="url(#cm)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M43.7 53 L50 87 L56.3 53 Z" fill="url(#cm)"/>
+      <circle cx="50" cy="46" r="7.6" fill="url(#cm)"/>
+    </svg>
+    <span class="cover-wm">T<span class="sp">RACK</span><span class="r2">R</span></span>
+  </div>
+
+  <div class="cover-rule"></div>
+
+  <div class="cover-eyebrow">Flutter · Dart — Design Migration</div>
+  <h1>Bringing the new<br>Trackr design into<br>your <em>Flutter app</em>.</h1>
+  <p class="cover-sub">A complete, opinionated guide to purging the old “Premium” UI and replacing it — flow, screens, tokens, the scan-ring logo, the launcher icon &amp; favicon, the custom icon set, splash and the pitch — without losing a pixel of the prototype.</p>
+
+  <div class="cover-meta">
+    <div>Prototype<b>Trackr — Flare Network</b></div>
+    <div>Target<b>Flutter · go_router · Firebase</b></div>
+    <div>Scope<b>Full re-skin + re-flow</b></div>
+  </div>
+</section>
+
+<!-- ============================ TOC / ORIENTATION ============================ -->
+<section class="page">
+  <p class="eyebrow">Read me first</p>
+  <h2>The one idea that makes this painless</h2>
+  <p class="lead">Your app is already structured well: a token file (<code>premium_design_system.dart</code>), <code>go_router</code> routes, and one screen per file. So we don’t rebuild the app — we do two passes.</p>
+
+  <div class="cols">
+    <div>
+      <h4>Pass 1 — Re-skin (low risk)</h4>
+      <p>Replace the <em>values inside</em> <code>PremiumColors</code>, <code>PremiumTextStyles</code>, <code>PremiumSpacing</code>, <code>PremiumEffects</code> — but keep every class and member <strong>name identical</strong>. Every existing screen recompiles untouched and instantly wears the new brand. This is §3.</p>
+    </div>
+    <div>
+      <h4>Pass 2 — Re-flow (the real work)</h4>
+      <p>Swap the launcher icon &amp; splash (§4–5), drop in the new icon set (§6), then replace screens in flow order — splash, pitch, the 5-tab shell, and outward (§7–10). Delete the orphaned old files as you go (§11).</p>
+    </div>
+  </div>
+
+  <div class="note lime">
+    <span class="tag">Golden rule</span>
+    Keep the public API of the token classes stable. Change <b>what the tokens equal</b>, never <b>what they’re called</b>. That single discipline is why this migration is safe to do incrementally and ship mid-way.
+  </div>
+
+  <h3>Contents</h3>
+  <nav class="toc">
+    <a href="#s1"><span class="tn">01</span><span class="tt">The design language &amp; the palette</span></a>
+    <a href="#s2"><span class="tn">02</span><span class="tt">Project &amp; dependency setup</span></a>
+    <a href="#s3"><span class="tn">03</span><span class="tt">Design tokens → Dart</span></a>
+    <a href="#s4"><span class="tn">04</span><span class="tt">One mark, everywhere: icon, favicon, logo</span></a>
+    <a href="#s5"><span class="tn">05</span><span class="tt">The native splash</span></a>
+    <a href="#s6"><span class="tn">06</span><span class="tt">The custom icon system</span></a>
+    <a href="#s7"><span class="tn">07</span><span class="tt">The flow &amp; the routes</span></a>
+    <a href="#s8"><span class="tn">08</span><span class="tt">The splash screen (in-app)</span></a>
+    <a href="#s9"><span class="tn">09</span><span class="tt">The pitch screen</span></a>
+    <a href="#s10"><span class="tn">10</span><span class="tt">Screen-by-screen &amp; the 5-tab shell</span></a>
+    <a href="#s11"><span class="tn">11</span><span class="tt">The purge checklist</span></a>
+    <a href="#s12"><span class="tn">12</span><span class="tt">Migration sequence</span></a>
+  </nav>
+</section>
+
+<!-- ============================ 1. DESIGN LANGUAGE ============================ -->
+<section class="page" id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>The design language</h2></div>
+
+  <p class="lead">Trackr’s personality is <strong>“Quiet until it matters.”</strong> The interface is calm, near-monochrome and dark by default. Colour is a <em>signal</em>, not decoration — magenta is the everyday brand accent, lime is the live “scan” energy, ember means a live theft. The signature motif everywhere is the <strong>open scan-ring</strong>: a circle with a gap, with a downward pointer — a radar that’s watching.</p>
+
+  <h3>Palette</h3>
+  <div class="swatches">
+    <div class="sw"><span class="sw-chip" style="background:#FF2D6E"></span><div><div class="sw-name">Magenta <span class="sw-hex">#FF2D6E</span></div><div class="sw-role">Primary accent — the everyday “app colour”, CTAs, active states.</div></div></div>
+    <div class="sw"><span class="sw-chip" style="background:#C2F03C"></span><div><div class="sw-name">Lime <span class="sw-hex">#C2F03C</span></div><div class="sw-role">Live / scan energy. Signature pulses, “online”, the mark’s core.</div></div></div>
+    <div class="sw"><span class="sw-chip" style="background:#E0371C"></span><div><div class="sw-name">Ember <span class="sw-hex">#E0371C</span></div><div class="sw-role">Critical — a live stolen vehicle, destructive actions.</div></div></div>
+    <div class="sw"><span class="sw-chip" style="background:#2FB37A"></span><div><div class="sw-name">Safe <span class="sw-hex">#2FB37A</span></div><div class="sw-role">Secure / recovered / “on track”.</div></div></div>
+    <div class="sw"><span class="sw-chip" style="background:#0B0B0C"></span><div><div class="sw-name">Ink <span class="sw-hex">#0B0B0C</span></div><div class="sw-role">App background (dark). Surfaces step up: #161618 → #1C1C1F → #232327.</div></div></div>
+    <div class="sw"><span class="sw-chip" style="background:#F4F4F1;box-shadow:inset 0 0 0 1px #ddd"></span><div><div class="sw-name">Paper <span class="sw-hex">#F4F4F1</span></div><div class="sw-role">Primary text on dark. Muted: #A6A6AC. Faint: #6E6E76.</div></div></div>
+  </div>
+
+  <div class="note">
+    <span class="tag">Carried over from your app</span>
+    The old amber/gold accent is <b>retired</b>. In the token file we keep back-compat aliases so <code>PremiumColors.gold</code> still resolves — but it now points at magenta. Audit and remove gold usages over time (§11).
+  </div>
+
+  <h3>Type</h3>
+  <p>Three families, loaded via <code>google_fonts</code> so you ship nothing manually:</p>
+  <table>
+    <thead><tr><th>Role</th><th>Family</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Display</strong></td><td><code>Space Grotesk</code> 600</td><td>Titles, big numbers, the wordmark. Tight tracking (−0.02em).</td></tr>
+      <tr><td><strong>UI / body</strong></td><td><code>Hanken Grotesk</code> 400–700</td><td>Everything textual — labels, body, buttons.</td></tr>
+      <tr><td><strong>Mono</strong></td><td><code>JetBrains Mono</code> 500</td><td>Plates, VINs, coordinates, timestamps, metadata.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Shape, depth &amp; motion</h3>
+  <div class="tok">
+    <span>radius.sm <b>12</b></span><span>radius.md <b>16</b></span><span>radius.lg <b>22</b></span><span>radius.xl <b>28</b></span><span>pill <b>999</b></span>
+    <span>ease <b>cubic-bezier(.22,1,.36,1)</b></span><span>fast <b>160ms</b></span><span>normal <b>280ms</b></span>
+  </div>
+  <p>Cards are soft-cornered and quiet — a 1px hairline border (<code>rgba(255,255,255,.07)</code> on dark), no heavy shadows on surfaces. Glow is reserved for the <em>signal</em> colours: a magenta or lime <code>boxShadow</code> on the mark, the FAB, and live pulses only. The wordmark is set <code>T·RACK·R</code> with wide tracking on “RACK” and a magenta final “R”.</p>
+</section>
+
+<!-- ============================ 2. SETUP ============================ -->
+<section class="page" id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>Project &amp; dependency setup</h2></div>
+
+  <p>Add the packages that power the brand. <code>google_fonts</code> for type, <code>flutter_svg</code> to render the mark &amp; the custom icon set, and the two generators for launcher icon and native splash.</p>
+
+  <div class="filename">pubspec.yaml<span class="dot"> ●</span></div>
+  <pre><code><span class="k">dependencies</span>:
+  <span class="f">flutter</span>:
+    <span class="k">sdk</span>: <span class="f">flutter</span>
+  <span class="k">go_router</span>: <span class="s">^14.0.0</span>        <span class="c"># you already use this</span>
+  <span class="k">google_fonts</span>: <span class="s">^6.2.1</span>      <span class="c"># Space/Hanken Grotesk, JetBrains Mono</span>
+  <span class="k">flutter_svg</span>: <span class="s">^2.0.10</span>      <span class="c"># the mark + custom stroke icons</span>
+
+<span class="k">dev_dependencies</span>:
+  <span class="k">flutter_launcher_icons</span>: <span class="s">^0.13.1</span>
+  <span class="k">flutter_native_splash</span>: <span class="s">^2.4.1</span>
+
+<span class="k">flutter</span>:
+  <span class="k">uses-material-design</span>: <span class="n">true</span>
+  <span class="k">assets</span>:
+    - <span class="s">assets/brand/</span>      <span class="c"># trackr-mark.svg, app-icon.svg, app-icon-dark.svg</span>
+    - <span class="s">assets/icons/</span>      <span class="c"># the custom 24px stroke icons (§6)</span></code></pre>
+
+  <p>Create the asset folders and drop in the three SVGs shipped with this guide (they sit in <code>guide/assets/</code> alongside this file):</p>
+  <pre><code><span class="m">assets/</span>
+  <span class="m">brand/</span>
+    trackr-mark.svg          <span class="c"># gradient scan-ring, transparent bg — the in-app logo</span>
+    trackr-app-icon.svg      <span class="c"># magenta tile — the launcher icon (Flare variant)</span>
+    trackr-app-icon-dark.svg <span class="c"># ink tile, gradient mark — dark/monochrome variant</span>
+  <span class="m">icons/</span>
+    fleet.svg  map.svg  radar.svg  pin.svg  alert.svg  ...   <span class="c"># §6</span></code></pre>
+
+  <div class="note lime"><span class="tag">Tip</span> Keep the SVGs as the single source of truth. The launcher icon, the favicon and the splash all regenerate from them — change the mark once and re-run the generators.</div>
+</section>
+
+<!-- ============================ 3. TOKENS ============================ -->
+<section class="page" id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>Design tokens → Dart</h2></div>
+
+  <p class="lead">This is Pass 1. Replace the body of <code>utils/premium_design_system.dart</code> with the brand values below. <strong>Names stay; values change.</strong> The moment you save this, every screen still on the old layout already looks like Trackr.</p>
+
+  <div class="filename">utils/premium_design_system.dart<span class="dot"> ●</span></div>
+  <pre><code><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span>;
+<span class="k">import</span> <span class="s">'package:google_fonts/google_fonts.dart'</span>;
+
+<span class="c">// ===== COLORS — magenta primary, lime signal, ink surfaces =====</span>
+<span class="k">class</span> <span class="t">PremiumColors</span> {
+  <span class="c">// brand</span>
+  <span class="k">static const</span> <span class="t">Color</span> primary       = <span class="t">Color</span>(<span class="n">0xFFFF2D6E</span>); <span class="c">// magenta</span>
+  <span class="k">static const</span> <span class="t">Color</span> primaryDeep   = <span class="t">Color</span>(<span class="n">0xFFE60060</span>);
+  <span class="k">static const</span> <span class="t">Color</span> lime          = <span class="t">Color</span>(<span class="n">0xFFC2F03C</span>); <span class="c">// live / scan</span>
+  <span class="k">static const</span> <span class="t">Color</span> limeInk       = <span class="t">Color</span>(<span class="n">0xFF19230A</span>); <span class="c">// text on lime</span>
+  <span class="k">static const</span> <span class="t">Color</span> ember         = <span class="t">Color</span>(<span class="n">0xFFE0371C</span>); <span class="c">// critical / stolen</span>
+  <span class="k">static const</span> <span class="t">Color</span> success       = <span class="t">Color</span>(<span class="n">0xFF2FB37A</span>); <span class="c">// safe / recovered</span>
+  <span class="k">static const</span> <span class="t">Color</span> interactive   = <span class="t">Color</span>(<span class="n">0xFFFF6A9C</span>); <span class="c">// soft magenta</span>
+  <span class="k">static const</span> <span class="t">Color</span> warning       = ember;
+
+  <span class="c">// surfaces (dark, default)</span>
+  <span class="k">static const</span> <span class="t">Color</span> background          = <span class="t">Color</span>(<span class="n">0xFF0B0B0C</span>);
+  <span class="k">static const</span> <span class="t">Color</span> backgroundSecondary = <span class="t">Color</span>(<span class="n">0xFF100F11</span>);
+  <span class="k">static const</span> <span class="t">Color</span> surface            = <span class="t">Color</span>(<span class="n">0xFF161618</span>);
+  <span class="k">static const</span> <span class="t">Color</span> card               = <span class="t">Color</span>(<span class="n">0xFF1C1C1F</span>);
+  <span class="k">static const</span> <span class="t">Color</span> cardElevated       = <span class="t">Color</span>(<span class="n">0xFF232327</span>);
+  <span class="k">static const</span> <span class="t">Color</span> line               = <span class="t">Color</span>(<span class="n">0xFF2A2A2E</span>);
+
+  <span class="c">// text</span>
+  <span class="k">static const</span> <span class="t">Color</span> textPrimary   = <span class="t">Color</span>(<span class="n">0xFFF4F4F1</span>);
+  <span class="k">static const</span> <span class="t">Color</span> textSecondary = <span class="t">Color</span>(<span class="n">0xFFA6A6AC</span>);
+  <span class="k">static const</span> <span class="t">Color</span> textMuted     = <span class="t">Color</span>(<span class="n">0xFF6E6E76</span>);
+
+  <span class="c">// back-compat aliases — old code keeps compiling, now on-brand</span>
+  <span class="k">static const</span> <span class="t">Color</span> gold = primary;   <span class="c">// TODO §11: replace call-sites</span>
+  <span class="k">static const</span> <span class="t">Color</span> accent = primary;
+
+  <span class="c">// brand gradient (the mark / glow)</span>
+  <span class="k">static const</span> <span class="t">LinearGradient</span> markGradient = <span class="t">LinearGradient</span>(
+    begin: <span class="t">Alignment</span>.topLeft, end: <span class="t">Alignment</span>.bottomRight,
+    colors: [lime, primary],
+  );
+}</code></pre>
+
+  <h3>Typography — Space Grotesk · Hanken Grotesk · JetBrains Mono</h3>
+  <div class="filename">utils/premium_design_system.dart  (continued)<span class="dot"> ●</span></div>
+  <pre><code><span class="k">class</span> <span class="t">PremiumTextStyles</span> {
+  <span class="k">static</span> <span class="t">TextStyle</span> _display(<span class="k">double</span> s, <span class="t">FontWeight</span> w) =&gt;
+      <span class="t">GoogleFonts</span>.spaceGrotesk(fontSize: s, fontWeight: w,
+          letterSpacing: s * <span class="n">-0.02</span>, height: <span class="n">1.05</span>, color: <span class="t">PremiumColors</span>.textPrimary);
+  <span class="k">static</span> <span class="t">TextStyle</span> _ui(<span class="k">double</span> s, <span class="t">FontWeight</span> w) =&gt;
+      <span class="t">GoogleFonts</span>.hankenGrotesk(fontSize: s, fontWeight: w,
+          height: <span class="n">1.45</span>, color: <span class="t">PremiumColors</span>.textPrimary);
+
+  <span class="k">static final</span> displayMedium = _display(<span class="n">34</span>, <span class="t">FontWeight</span>.w600);
+  <span class="k">static final</span> displaySmall  = _display(<span class="n">26</span>, <span class="t">FontWeight</span>.w600);
+  <span class="k">static final</span> titleLarge    = _display(<span class="n">20</span>, <span class="t">FontWeight</span>.w600);
+  <span class="k">static final</span> bodyLarge     = _ui(<span class="n">16</span>, <span class="t">FontWeight</span>.w400);
+  <span class="k">static final</span> bodyMedium    = _ui(<span class="n">14</span>, <span class="t">FontWeight</span>.w400);
+  <span class="k">static final</span> bodySmall     = _ui(<span class="n">12.5</span>, <span class="t">FontWeight</span>.w400);
+  <span class="k">static final</span> labelSmall    = _ui(<span class="n">11</span>, <span class="t">FontWeight</span>.w600);
+
+  <span class="c">// monospace — plates, VINs, coordinates, timestamps</span>
+  <span class="k">static</span> <span class="t">TextStyle</span> mono(<span class="k">double</span> s, {<span class="t">Color</span>? color}) =&gt; <span class="t">GoogleFonts</span>.jetBrainsMono(
+      fontSize: s, fontWeight: <span class="t">FontWeight</span>.w500, letterSpacing: <span class="n">0.02</span> * s,
+      color: color ?? <span class="t">PremiumColors</span>.textSecondary);
+}
+
+<span class="c">// ===== SPACING / RADIUS / MOTION — keep your existing names =====</span>
+<span class="k">class</span> <span class="t">PremiumSpacing</span> {
+  <span class="k">static const double</span> xs = <span class="n">4</span>, sm = <span class="n">8</span>, md = <span class="n">12</span>, lg = <span class="n">16</span>, xl = <span class="n">24</span>, xxxl = <span class="n">40</span>;
+}
+<span class="k">class</span> <span class="t">PremiumRadius</span> {
+  <span class="k">static const double</span> sm = <span class="n">12</span>, md = <span class="n">16</span>, lg = <span class="n">22</span>, xl = <span class="n">28</span>, pill = <span class="n">999</span>;
+}
+<span class="k">class</span> <span class="t">PremiumAnimations</span> {
+  <span class="k">static const</span> fast   = <span class="t">Duration</span>(milliseconds: <span class="n">160</span>);
+  <span class="k">static const</span> normal = <span class="t">Duration</span>(milliseconds: <span class="n">280</span>);
+  <span class="k">static const</span> slow   = <span class="t">Duration</span>(milliseconds: <span class="n">520</span>);
+  <span class="k">static const</span> <span class="t">Curve</span> ease = <span class="t">Cubic</span>(<span class="n">0.22</span>, <span class="n">1</span>, <span class="n">0.36</span>, <span class="n">1</span>);
+}</code></pre>
+
+  <h3>Effects — quiet surfaces, signal-only glow</h3>
+  <pre><code><span class="k">class</span> <span class="t">PremiumEffects</span> {
+  <span class="c">// a plain Trackr card: hairline border, no heavy shadow</span>
+  <span class="k">static</span> <span class="t">BoxDecoration</span> card({<span class="k">double</span> radius = <span class="t">PremiumRadius</span>.lg}) =&gt; <span class="t">BoxDecoration</span>(
+        color: <span class="t">PremiumColors</span>.card,
+        borderRadius: <span class="t">BorderRadius</span>.circular(radius),
+        border: <span class="t">Border</span>.all(color: <span class="t">Colors</span>.white.withOpacity(<span class="n">0.07</span>)),
+      );
+
+  <span class="c">// glow is reserved for signal elements (mark, FAB, live pulse)</span>
+  <span class="k">static</span> <span class="t">BoxDecoration</span> glowingCard({
+    <span class="t">Color</span> glowColor = <span class="t">PremiumColors</span>.primary, <span class="k">double</span> intensity = <span class="n">0.35</span>,
+    <span class="k">double</span> borderRadius = <span class="t">PremiumRadius</span>.lg,
+  }) =&gt; <span class="t">BoxDecoration</span>(
+        color: <span class="t">PremiumColors</span>.card,
+        borderRadius: <span class="t">BorderRadius</span>.circular(borderRadius),
+        border: <span class="t">Border</span>.all(color: glowColor.withOpacity(<span class="n">0.30</span>)),
+        boxShadow: [<span class="t">BoxShadow</span>(color: glowColor.withOpacity(intensity),
+            blurRadius: <span class="n">28</span>, spreadRadius: <span class="n">1</span>)],
+      );
+
+  <span class="k">static</span> <span class="t">BoxDecoration</span> glassMorphism({<span class="k">double</span> borderRadius = <span class="t">PremiumRadius</span>.md}) =&gt;
+      <span class="t">BoxDecoration</span>(
+        color: <span class="t">Colors</span>.white.withOpacity(<span class="n">0.05</span>),
+        borderRadius: <span class="t">BorderRadius</span>.circular(borderRadius),
+        border: <span class="t">Border</span>.all(color: <span class="t">Colors</span>.white.withOpacity(<span class="n">0.08</span>)),
+      );
+}</code></pre>
+
+  <div class="note"><span class="tag">Why keep the names</span> Your <code>premium_splash_screen.dart</code>, <code>main_navigation_screen.dart</code> and others reference <code>PremiumColors.primary</code>, <code>PremiumEffects.glowingCard(...)</code>, <code>PremiumAnimations.normal</code> directly. Identical signatures = zero churn in files you haven’t rewritten yet.</div>
+</section>
+
+<!-- ============================ 4. ONE MARK EVERYWHERE ============================ -->
+<section class="page" id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>One mark, everywhere</h2></div>
+  <p class="lead">The scan-ring is the whole brand. It appears as the in-app logo, the launcher icon, the web favicon and the splash — all generated from the same SVGs so they never drift apart.</p>
+
+  <div class="specimen">
+    <div class="spec">
+      <div class="sbox">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F03C"/><stop offset="1" stop-color="#FF2D6E"/></linearGradient></defs><circle cx="50" cy="46" r="39" fill="none" stroke="url(#s1)" stroke-width="2" opacity="0.18"/><path d="M40.76 71.4 A27 27 0 1 1 59.24 71.4" fill="none" stroke="url(#s1)" stroke-width="6" stroke-linecap="round"/><path d="M43.7 53 L50 87 L56.3 53 Z" fill="url(#s1)"/><circle cx="50" cy="46" r="7.6" fill="url(#s1)"/></svg>
+      </div>
+      <div class="stitle">The mark</div>
+      <div class="sdesc">Gradient on transparent. In-app logo.<br><code>trackr-mark.svg</code></div>
+    </div>
+    <div class="spec">
+      <div class="sbox">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C9D"/><stop offset="1" stop-color="#E60060"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#s2)"/><path d="M40.76 71.4 A27 27 0 1 1 59.24 71.4" fill="none" stroke="#19030d" stroke-width="6" stroke-linecap="round"/><path d="M43.7 53 L50 87 L56.3 53 Z" fill="#19030d"/><circle cx="50" cy="46" r="7.6" fill="#C2F03C"/></svg>
+      </div>
+      <div class="stitle">Launcher icon</div>
+      <div class="sdesc">Magenta tile, ink mark, lime core.<br><code>trackr-app-icon.svg</code></div>
+    </div>
+    <div class="spec">
+      <div class="sbox dark">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="s3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F03C"/><stop offset="1" stop-color="#FF2D6E"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="#0c0c0d"/><path d="M40.76 71.4 A27 27 0 1 1 59.24 71.4" fill="none" stroke="url(#s3)" stroke-width="6" stroke-linecap="round"/><path d="M43.7 53 L50 87 L56.3 53 Z" fill="url(#s3)"/><circle cx="50" cy="46" r="7.6" fill="url(#s3)"/></svg>
+      </div>
+      <div class="stitle">Dark / mono variant</div>
+      <div class="sdesc">Splash &amp; dark contexts.<br><code>trackr-app-icon-dark.svg</code></div>
+    </div>
+  </div>
+
+  <h3>A. Launcher icon (iOS + Android)</h3>
+  <p>Export <code>trackr-app-icon.svg</code> to a 1024×1024 PNG (<code>assets/brand/app-icon-1024.png</code>) and a transparent foreground for Android adaptive icons, then let the generator do the rest.</p>
+  <div class="filename">pubspec.yaml<span class="dot"> ●</span></div>
+  <pre><code><span class="k">flutter_launcher_icons</span>:
+  <span class="k">image_path</span>: <span class="s">"assets/brand/app-icon-1024.png"</span>
+  <span class="k">android</span>: <span class="s">"ic_launcher"</span>
+  <span class="k">ios</span>: <span class="n">true</span>
+  <span class="k">remove_alpha_ios</span>: <span class="n">true</span>
+  <span class="k">adaptive_icon_background</span>: <span class="s">"#FF2D6E"</span>          <span class="c"># magenta tile</span>
+  <span class="k">adaptive_icon_foreground</span>: <span class="s">"assets/brand/app-icon-fg.png"</span>  <span class="c"># mark only, transparent</span>
+  <span class="k">web</span>:
+    <span class="k">generate</span>: <span class="n">true</span>
+    <span class="k">background_color</span>: <span class="s">"#0B0B0C"</span>
+    <span class="k">theme_color</span>: <span class="s">"#FF2D6E"</span></code></pre>
+  <pre><code><span class="m">$</span> flutter pub run flutter_launcher_icons</code></pre>
+  <div class="note warn"><span class="tag">Android adaptive</span> The foreground PNG must be the <b>mark only</b> on transparency, sized to ~66% of the canvas with safe padding — the system masks it to circle/squircle/rounded-square. Don’t bake the magenta tile into the foreground; that’s the <code>adaptive_icon_background</code>.</div>
+
+  <h3>B. Web favicon (SVG + fallbacks)</h3>
+  <p>Modern browsers take an SVG favicon directly — crisp at every size. Drop the mark into <code>web/</code> and wire the head. The launcher-icon generator already produced the PNG fallbacks &amp; <code>manifest.json</code> colours.</p>
+  <div class="filename">web/index.html  &lt;head&gt;<span class="dot"> ●</span></div>
+  <pre><code><span class="m">&lt;link</span> <span class="k">rel</span>=<span class="s">"icon"</span> <span class="k">type</span>=<span class="s">"image/svg+xml"</span> <span class="k">href</span>=<span class="s">"icons/trackr-mark.svg"</span><span class="m">&gt;</span>
+<span class="m">&lt;link</span> <span class="k">rel</span>=<span class="s">"icon"</span> <span class="k">type</span>=<span class="s">"image/png"</span> <span class="k">href</span>=<span class="s">"icons/Icon-192.png"</span><span class="m">&gt;</span>
+<span class="m">&lt;link</span> <span class="k">rel</span>=<span class="s">"apple-touch-icon"</span> <span class="k">href</span>=<span class="s">"icons/Icon-192.png"</span><span class="m">&gt;</span>
+<span class="m">&lt;meta</span> <span class="k">name</span>=<span class="s">"theme-color"</span> <span class="k">content</span>=<span class="s">"#0B0B0C"</span><span class="m">&gt;</span></code></pre>
+  <p>Copy <code>trackr-mark.svg</code> to <code>web/icons/</code>. The transparent gradient mark reads on both light and dark browser chrome.</p>
+
+  <h3>C. The in-app logo widget</h3>
+  <p>One reusable widget renders the mark anywhere — splash, headers, the network hub, empty states. It draws the SVG so it stays razor-sharp and can glow.</p>
+  <div class="filename">widgets/trackr_mark.dart<span class="dot"> ●</span></div>
+  <pre><code><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span>;
+<span class="k">import</span> <span class="s">'package:flutter_svg/flutter_svg.dart'</span>;
+<span class="k">import</span> <span class="s">'../utils/premium_design_system.dart'</span>;
+
+<span class="k">class</span> <span class="t">TrackrMark</span> <span class="k">extends</span> <span class="t">StatelessWidget</span> {
+  <span class="k">final double</span> size;
+  <span class="k">final bool</span> glow;
+  <span class="k">const</span> <span class="t">TrackrMark</span>({<span class="k">super</span>.key, <span class="k">this</span>.size = <span class="n">48</span>, <span class="k">this</span>.glow = <span class="n">false</span>});
+
+  <span class="t">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">return</span> <span class="t">Container</span>(
+      width: size, height: size,
+      decoration: glow
+          ? <span class="t">BoxDecoration</span>(shape: <span class="t">BoxShape</span>.circle, boxShadow: [
+              <span class="t">BoxShadow</span>(color: <span class="t">PremiumColors</span>.lime.withOpacity(<span class="n">0.35</span>),
+                  blurRadius: size * <span class="n">0.5</span>, spreadRadius: <span class="n">2</span>)])
+          : <span class="k">null</span>,
+      child: <span class="t">SvgPicture</span>.asset(<span class="s">'assets/brand/trackr-mark.svg'</span>),
+    );
+  }
+}
+
+<span class="c">// the wordmark: T·RACK·R with magenta final R</span>
+<span class="k">class</span> <span class="t">TrackrWordmark</span> <span class="k">extends</span> <span class="t">StatelessWidget</span> {
+  <span class="k">final double</span> size;
+  <span class="k">const</span> <span class="t">TrackrWordmark</span>({<span class="k">super</span>.key, <span class="k">this</span>.size = <span class="n">20</span>});
+  <span class="t">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">final</span> base = <span class="t">PremiumTextStyles</span>.titleLarge.copyWith(fontSize: size);
+    <span class="k">return</span> <span class="t">RichText</span>(text: <span class="t">TextSpan</span>(style: base, children: [
+      <span class="k">const</span> <span class="t">TextSpan</span>(text: <span class="s">'T'</span>),
+      <span class="t">TextSpan</span>(text: <span class="s">'RACK'</span>, style: <span class="t">TextStyle</span>(letterSpacing: size * <span class="n">0.42</span>)),
+      <span class="t">TextSpan</span>(text: <span class="s">'R'</span>, style: <span class="t">TextStyle</span>(color: <span class="t">PremiumColors</span>.primary)),
+    ]));
+  }
+}</code></pre>
+  <p>Use it like <code>const TrackrMark(size: 108, glow: true)</code> on the splash, <code>const TrackrMark(size: 34)</code> + <code>TrackrWordmark(size: 18)</code> in headers.</p>
+</section>
+
+<!-- ============================ 5. NATIVE SPLASH ============================ -->
+<section class="page" id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>The native splash</h2></div>
+  <p class="lead">Two splashes exist and they’re different jobs. The <strong>native splash</strong> is the OS-drawn frame shown for the ~300ms before Flutter boots — keep it dead simple: ink background, mark centred. The <strong>in-app splash</strong> (§8) is the animated radar entry screen with the CTAs.</p>
+
+  <div class="filename">pubspec.yaml<span class="dot"> ●</span></div>
+  <pre><code><span class="k">flutter_native_splash</span>:
+  <span class="k">color</span>: <span class="s">"#0B0B0C"</span>
+  <span class="k">image</span>: <span class="s">"assets/brand/splash-mark.png"</span>   <span class="c"># mark on transparency, ~240px</span>
+  <span class="k">android_12</span>:
+    <span class="k">color</span>: <span class="s">"#0B0B0C"</span>
+    <span class="k">image</span>: <span class="s">"assets/brand/splash-mark.png"</span>
+  <span class="k">ios</span>: <span class="n">true</span>
+  <span class="k">web</span>: <span class="n">false</span></code></pre>
+  <pre><code><span class="m">$</span> flutter pub run flutter_native_splash:create</code></pre>
+
+  <div class="note"><span class="tag">Hand-off</span> The native splash should fade seamlessly into the in-app splash. Both share the same ink background <code>#0B0B0C</code> and the same centred mark, so the transition is invisible — the mark simply “comes alive” with ripples once Flutter takes over.</div>
+</section>
+
+<!-- ============================ 6. ICON SYSTEM ============================ -->
+<section class="page" id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>The custom icon system</h2></div>
+  <p class="lead">The prototype ships its own stroke icons — a 24px grid, 1.7px stroke, round caps &amp; joins. They give Trackr its hand. Replace Material icons screen-by-screen.</p>
+
+  <div class="icongrid">
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14M5 11v6m14-6v6M5 17v1.5M19 17v1.5M7.5 14h.01M16.5 14h.01"/></svg><span>fleet / car</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Zm0 0v13m6-10.5v13"/></svg><span>map</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-4"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span>radar</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M9 19v-6M14 19V9M19 19v-9"/></svg><span>stats</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/></svg><span>user</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.5-3.5"/></svg><span>search</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/></svg><span>shield</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4.5M12 17.5h.01"/></svg><span>alert</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>pin</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M5 5a9.5 9.5 0 0 0 0 14M19 19a9.5 9.5 0 0 0 0-14"/></svg><span>broadcast</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8 6h6a3 3 0 0 1 0 6H10a3 3 0 0 0 0 6h6"/></svg><span>route</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.4 7.2a8 8 0 1 0 11.2 0"/></svg><span>power</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V8l7-4 7 4v13"/><path d="M5 13h14M9 8v13M15 8v13"/></svg><span>fence</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>target</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2m4-2v2m-4 14v2m4-2v2M3 10h2m-2 4h2m14-4h2m-2 4h2"/></svg><span>chip</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l3.5 3L12 5l4.5 6L20 8l-1.5 10h-13L4 8Z"/></svg><span>crown</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>bell</span></div>
+    <div class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a8 8 0 1 1 14 0"/><path d="m13 13-3.5 2.5"/><circle cx="12" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg><span>speed</span></div>
+  </div>
+
+  <h3>The recommended approach: SVG assets + a typed accessor</h3>
+  <p>Save each icon as an individual SVG in <code>assets/icons/</code> (they live in the prototype’s <code>app/icons.js</code> — each entry’s inner paths wrapped in a 24×24 <code>&lt;svg&gt;</code> with <code>stroke="currentColor" stroke-width="1.7"</code>). Then render via a tiny widget that inherits colour from context — exactly how the prototype’s <code>ic(name)</code> works.</p>
+  <div class="filename">widgets/trackr_icon.dart<span class="dot"> ●</span></div>
+  <pre><code><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span>;
+<span class="k">import</span> <span class="s">'package:flutter_svg/flutter_svg.dart'</span>;
+
+<span class="k">class</span> <span class="t">TrackrIcon</span> <span class="k">extends</span> <span class="t">StatelessWidget</span> {
+  <span class="k">final</span> <span class="t">String</span> name;       <span class="c">// 'fleet', 'radar', 'pin', ...</span>
+  <span class="k">final double</span> size;
+  <span class="k">final</span> <span class="t">Color</span>? color;
+  <span class="k">const</span> <span class="t">TrackrIcon</span>(<span class="k">this</span>.name, {<span class="k">super</span>.key, <span class="k">this</span>.size = <span class="n">24</span>, <span class="k">this</span>.color});
+
+  <span class="t">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">final</span> c = color ?? <span class="t">IconTheme</span>.of(context).color ?? <span class="t">Colors</span>.white;
+    <span class="k">return</span> <span class="t">SvgPicture</span>.asset(
+      <span class="s">'assets/icons/$name.svg'</span>,
+      width: size, height: size,
+      colorFilter: <span class="t">ColorFilter</span>.mode(c, <span class="t">BlendMode</span>.srcIn),  <span class="c">// = currentColor</span>
+    );
+  }
+}</code></pre>
+  <p>Now <code>const TrackrIcon('radar', size: 23)</code> drops in anywhere a Material <code>Icon</code> sat, and recolours itself with the surrounding <code>IconTheme</code> — so a selected tab’s magenta just flows through.</p>
+
+  <div class="note lime"><span class="tag">Alternative</span> If you prefer a single font over many assets, run the SVGs through a tool like <b>IcoMoon</b> or <b>fluttericon.com</b> to produce an <code>IconData</code> font and a <code>TrackrIcons</code> class (<code>TrackrIcons.radar</code>). Cleaner call-sites, but harder to edit a glyph later. For a set this size and this bespoke, SVG assets win.</div>
+
+  <h3>Material → Trackr icon map</h3>
+  <p>Find-and-replace these as you migrate each screen:</p>
+  <table>
+    <thead><tr><th>Old (Material)</th><th></th><th>New (Trackr)</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td><code>directions_car_rounded</code></td><td class="arrow">→</td><td><code>'fleet'</code></td><td>Fleet tab, vehicle cards</td></tr>
+      <tr><td><code>map_rounded</code></td><td class="arrow">→</td><td><code>'map'</code></td><td>Map tab</td></tr>
+      <tr><td><code>gps_fixed_rounded</code></td><td class="arrow">→</td><td><code>'radar'</code> / <code>'target'</code></td><td>Splash, “locate now”</td></tr>
+      <tr><td><code>analytics_rounded</code></td><td class="arrow">→</td><td><code>'stats'</code></td><td>Analytics tab</td></tr>
+      <tr><td><code>person_rounded</code></td><td class="arrow">→</td><td><code>'user'</code></td><td>Profile tab</td></tr>
+      <tr><td><code>security_rounded</code></td><td class="arrow">→</td><td><code>'shield'</code></td><td>Guardian mode, security</td></tr>
+      <tr><td><code>workspace_premium</code> / <code>star</code></td><td class="arrow">→</td><td><code>'crown'</code></td><td>Premium / paywall</td></tr>
+      <tr><td><code>notifications_rounded</code></td><td class="arrow">→</td><td><code>'bell'</code></td><td>Alerts / notifications</td></tr>
+      <tr><td><code>close_rounded</code></td><td class="arrow">→</td><td><code>'x'</code></td><td>Paywall, sheets</td></tr>
+      <tr><td><em>(new)</em></td><td class="arrow">→</td><td><code>'broadcast'</code> · <code>'power'</code> · <code>'fence'</code></td><td>Flare network, kill-switch, geofence</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 7. FLOW & ROUTES ============================ -->
+<section class="page" id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>The flow &amp; the routes</h2></div>
+  <p class="lead">The prototype’s flow is wider and more deliberate than the old three-screen funnel. Here’s the spine, then the full route table.</p>
+
+  <h3>The spine</h3>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="node k"><div class="nt">Splash</div><div class="nl">/splash</div></div>
+      <span class="flow-arrow">→</span>
+      <div class="node acc"><div class="nt">The pitch</div><div class="nl">/pitch</div></div>
+      <span class="flow-arrow">→</span>
+      <div class="node"><div class="nt">Public lookup</div><div class="nl">/search</div></div>
+      <span class="flow-arrow">→</span>
+      <div class="node"><div class="nt">Sign in / Register</div><div class="nl">/auth</div></div>
+    </div>
+    <div class="flow-cap">Onboarding &amp; auth — anyone can look up a plate before signing up.</div>
+    <div class="flow-row">
+      <div class="node lime"><div class="nt">App shell</div><div class="nl">/app · 5 tabs</div></div>
+      <span class="flow-arrow">→</span>
+      <div class="node"><div class="nt">Vehicle detail</div><div class="nl">/vehicle/:id</div></div>
+      <span class="flow-arrow">→</span>
+      <div class="node"><div class="nt">Tracker (premium)</div><div class="nl">locate · geofence · kill</div></div>
+    </div>
+    <div class="flow-cap">The app — Fleet is the landing tab; everything else hangs off it.</div>
+    <div class="flow-row">
+      <div class="node"><div class="nt">Flare Network</div><div class="nl">/alerts · report · sighting</div></div>
+      <span class="flow-arrow">→</span>
+      <div class="node"><div class="nt">Settings</div><div class="nl">/settings · 8 sub-pages</div></div>
+      <span class="flow-arrow">→</span>
+      <div class="node acc"><div class="nt">Premium</div><div class="nl">/paywall</div></div>
+    </div>
+    <div class="flow-cap">The network &amp; account branches.</div>
+  </div>
+
+  <h3>Old → new route changes</h3>
+  <table>
+    <thead><tr><th>Old route</th><th></th><th>New route</th><th>Change</th></tr></thead>
+    <tbody>
+      <tr><td><code>/onboarding</code> (3-page swiper)</td><td class="arrow">→</td><td><code>/pitch</code></td><td>Single narrative pitch (§9)</td></tr>
+      <tr><td><code>/auth</code></td><td class="arrow">→</td><td><code>/auth</code></td><td>Kept; restyled, “Forgot/passkey” added</td></tr>
+      <tr><td>—</td><td class="arrow">→</td><td><code>/search</code></td><td><strong>New</strong> — public plate lookup, pre-auth</td></tr>
+      <tr><td><code>/dashboard</code> (4-tab)</td><td class="arrow">→</td><td><code>/app</code> (5-tab)</td><td>Fleet landing + center Network orb</td></tr>
+      <tr><td>—</td><td class="arrow">→</td><td><code>/vehicle/:id</code></td><td><strong>New</strong> — detail + tracker panel</td></tr>
+      <tr><td>—</td><td class="arrow">→</td><td><code>/alerts</code>, <code>/report</code>, <code>/sighting</code></td><td><strong>New</strong> — the Flare Network</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The router</h3>
+  <div class="filename">router/app_router.dart<span class="dot"> ●</span></div>
+  <pre><code><span class="k">final</span> appRouter = <span class="t">GoRouter</span>(
+  initialLocation: <span class="s">'/splash'</span>,
+  routes: [
+    <span class="t">GoRoute</span>(path: <span class="s">'/splash'</span>,  builder: (c, s) =&gt; <span class="k">const</span> <span class="t">SplashScreen</span>()),
+    <span class="t">GoRoute</span>(path: <span class="s">'/pitch'</span>,   builder: (c, s) =&gt; <span class="k">const</span> <span class="t">PitchScreen</span>()),
+    <span class="t">GoRoute</span>(path: <span class="s">'/search'</span>,  builder: (c, s) =&gt; <span class="k">const</span> <span class="t">PublicSearchScreen</span>()),
+    <span class="t">GoRoute</span>(path: <span class="s">'/auth'</span>,    builder: (c, s) =&gt; <span class="k">const</span> <span class="t">AuthScreen</span>()),
+
+    <span class="c">// the 5-tab shell — Fleet is the landing tab</span>
+    <span class="t">GoRoute</span>(path: <span class="s">'/app'</span>,     builder: (c, s) =&gt; <span class="k">const</span> <span class="t">AppShell</span>()),
+    <span class="t">GoRoute</span>(path: <span class="s">'/vehicle/:id'</span>,
+        builder: (c, s) =&gt; <span class="t">VehicleScreen</span>(id: s.pathParameters[<span class="s">'id'</span>]!)),
+
+    <span class="c">// flare network</span>
+    <span class="t">GoRoute</span>(path: <span class="s">'/alerts'</span>,   builder: (c, s) =&gt; <span class="k">const</span> <span class="t">NetworkHubScreen</span>()),
+    <span class="t">GoRoute</span>(path: <span class="s">'/report'</span>,   builder: (c, s) =&gt; <span class="k">const</span> <span class="t">ReportStolenScreen</span>()),
+    <span class="t">GoRoute</span>(path: <span class="s">'/sighting'</span>, builder: (c, s) =&gt; <span class="k">const</span> <span class="t">SightingScreen</span>()),
+
+    <span class="c">// settings + paywall</span>
+    <span class="t">GoRoute</span>(path: <span class="s">'/settings'</span>, builder: (c, s) =&gt; <span class="k">const</span> <span class="t">SettingsScreen</span>()),
+    <span class="t">GoRoute</span>(path: <span class="s">'/paywall'</span>,  builder: (c, s) =&gt; <span class="k">const</span> <span class="t">PaywallScreen</span>()),
+  ],
+);</code></pre>
+
+  <div class="note"><span class="tag">Transitions</span> The prototype slides each screen up ~10px with a fade on enter (<code>ease</code>, 340ms). In Flutter, wrap pages in a <code>CustomTransitionPage</code> with a <code>SlideTransition</code>(0,0.04→0)+<code>FadeTransition</code>. The paywall and report sheets present <em>modally</em> (slide up from bottom). Premium gates use <code>context.push('/paywall')</code> so the user returns to where they were.</div>
+</section>
+
+<!-- ============================ 8. IN-APP SPLASH ============================ -->
+<section class="page" id="s8">
+  <div class="sec-head"><span class="num">08</span><h2>The splash screen</h2></div>
+  <p class="lead">Your old splash auto-advances on a 3s timer with orbiting particles and “Initializing premium experience…”. The new splash is calmer and <strong>interactive</strong>: a radar-ripple mark, the wordmark, the one-line promise, and two clear doors — <em>Get started</em> or <em>I already have an account</em>.</p>
+
+  <div class="cols">
+    <div>
+      <h4 style="color:var(--ember)">Remove</h4>
+      <ul class="check">
+        <li class="x">The 3-second auto-navigate timer</li>
+        <li class="x">Orbiting particle <code>CustomPainter</code></li>
+        <li class="x">“Initializing premium experience…”</li>
+        <li class="x">“Powered by Advanced AI” footer</li>
+        <li class="x"><code>gps_fixed_rounded</code> centre icon</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:var(--lime-deep)">Keep / add</h4>
+      <ul class="check">
+        <li>The fade-in entry, restyled</li>
+        <li>Concentric <b>scan ripples</b> behind the mark</li>
+        <li><code>TrackrMark(size: 108, glow: true)</code></li>
+        <li>Tagline: “The community that watches over every vehicle.”</li>
+        <li>Two CTA buttons in the footer</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="filename">screens/splash_screen.dart<span class="dot"> ●</span></div>
+  <pre><code><span class="k">class</span> <span class="t">SplashScreen</span> <span class="k">extends</span> <span class="t">StatefulWidget</span> { ... }
+
+<span class="k">class</span> _<span class="t">SplashScreenState</span> <span class="k">extends</span> <span class="t">State</span>&lt;<span class="t">SplashScreen</span>&gt;
+    <span class="k">with</span> <span class="t">SingleTickerProviderStateMixin</span> {
+  <span class="k">late final</span> <span class="t">AnimationController</span> _ripple =
+      <span class="t">AnimationController</span>(vsync: <span class="k">this</span>, duration: <span class="k">const</span> <span class="t">Duration</span>(seconds: <span class="n">3</span>))..repeat();
+
+  <span class="t">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">return</span> <span class="t">Scaffold</span>(
+      backgroundColor: <span class="t">PremiumColors</span>.background,
+      body: <span class="t">SafeArea</span>(child: <span class="t">Column</span>(children: [
+        <span class="t">Expanded</span>(child: <span class="t">Center</span>(child: <span class="t">Column</span>(
+          mainAxisSize: <span class="t">MainAxisSize</span>.min,
+          children: [
+            <span class="c">// radar ripples + glowing mark</span>
+            <span class="t">SizedBox</span>(width: <span class="n">220</span>, height: <span class="n">220</span>, child: <span class="t">Stack</span>(
+              alignment: <span class="t">Alignment</span>.center,
+              children: [
+                <span class="t">RippleRings</span>(controller: _ripple),       <span class="c">// 3 expanding lime rings</span>
+                <span class="k">const</span> <span class="t">TrackrMark</span>(size: <span class="n">108</span>, glow: <span class="n">true</span>),
+              ],
+            )),
+            <span class="k">const</span> <span class="t">SizedBox</span>(height: <span class="t">PremiumSpacing</span>.xxxl),
+            <span class="k">const</span> <span class="t">TrackrWordmark</span>(size: <span class="n">26</span>),
+            <span class="k">const</span> <span class="t">SizedBox</span>(height: <span class="t">PremiumSpacing</span>.md),
+            <span class="t">Text</span>(<span class="s">'The community that watches over every vehicle.'</span>,
+              textAlign: <span class="t">TextAlign</span>.center,
+              style: <span class="t">PremiumTextStyles</span>.bodyMedium
+                  .copyWith(color: <span class="t">PremiumColors</span>.textSecondary)),
+          ],
+        ))),
+        <span class="c">// footer — two doors, no auto-advance</span>
+        <span class="t">Padding</span>(padding: <span class="k">const</span> <span class="t">EdgeInsets</span>.all(<span class="t">PremiumSpacing</span>.xl), child: <span class="t">Column</span>(children: [
+          <span class="t">PrimaryButton</span>(<span class="s">'Get started'</span>, onTap: () =&gt; context.go(<span class="s">'/pitch'</span>)),
+          <span class="k">const</span> <span class="t">SizedBox</span>(height: <span class="t">PremiumSpacing</span>.md),
+          <span class="t">GhostButton</span>(<span class="s">'I already have an account'</span>,
+              onTap: () =&gt; context.go(<span class="s">'/auth'</span>)),
+        ])),
+      ])),
+    );
+  }
+}</code></pre>
+
+  <div class="note lime"><span class="tag">RippleRings</span> Three <code>AnimatedBuilder</code> circles, each scaling 0.6→1.0 with opacity 0.35→0 on a staggered phase of <code>_ripple.value</code>, stroked in <code>PremiumColors.lime</code>. This is the prototype’s <code>.ripple</code> motif — calm, slow, “watching”.</div>
+  <div class="note warn"><span class="tag">Auth routing</span> If you keep a Firebase auto-login, do it <b>silently in the background</b> and only skip the splash doors when a session already exists — never resurrect the blocking 3s timer. A returning, signed-in user can be routed straight to <code>/app</code> from <code>main()</code>.</div>
+</section>
+
+<!-- ============================ 9. PITCH ============================ -->
+<section class="page" id="s9">
+  <div class="sec-head"><span class="num">09</span><h2>The pitch screen</h2></div>
+  <p class="lead">This replaces the old 3-page feature swiper (“Track in Real-Time / Intelligent Analytics / Enhanced Security”). The new pitch is <strong>one screen, one story</strong>: the Flare Network. A live map hero up top, a bold headline, then three quiet proof-rows. It sells the <em>community</em>, not a feature list.</p>
+
+  <div class="cols">
+    <div>
+      <h4 style="color:var(--ember)">Remove from old onboarding</h4>
+      <ul class="check">
+        <li class="x"><code>PageView</code> + 3 <code>OnboardingPage</code>s</li>
+        <li class="x">Page indicators &amp; Prev/Next/Skip</li>
+        <li class="x">Per-page rotating glow icon + ring</li>
+        <li class="x"><code>OnboardingParticlePainter</code></li>
+        <li class="x">Generic feature bullets</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:var(--lime-deep)">The new structure</h4>
+      <ul class="check">
+        <li>Map hero with a scanning pulse &amp; two “hit” chips</li>
+        <li>Eyebrow “The Flare Network”</li>
+        <li>Headline: “When one car is stolen, the whole city looks.”</li>
+        <li>3 rows: guardians · instant broadcast · private by design</li>
+        <li>Two CTAs: <em>Create free account</em> · <em>Look up a plate first</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="filename">screens/pitch_screen.dart  (skeleton)<span class="dot"> ●</span></div>
+  <pre><code><span class="k">class</span> <span class="t">PitchScreen</span> <span class="k">extends</span> <span class="t">StatelessWidget</span> {
+  <span class="k">static const</span> _rows = [
+    [<span class="s">'shield'</span>,    <span class="s">'Always-on guardians'</span>,  <span class="s">'1,840 phones watching near you right now'</span>],
+    [<span class="s">'broadcast'</span>, <span class="s">'Instant broadcast'</span>,    <span class="s">'A plate goes out to everyone in a 20-mile radius'</span>],
+    [<span class="s">'pin'</span>,       <span class="s">'Private by design'</span>,    <span class="s">'You only ever see alerts — never people'</span>],
+  ];
+
+  <span class="t">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) =&gt; <span class="t">Scaffold</span>(
+    backgroundColor: <span class="t">PremiumColors</span>.background,
+    body: <span class="t">Column</span>(children: [
+      <span class="c">// 1 — map hero with scanning pulse (fixed ~40% height)</span>
+      <span class="t">SizedBox</span>(height: <span class="t">MediaQuery</span>.of(context).size.height * <span class="n">0.42</span>,
+        child: <span class="k">const</span> <span class="t">PitchMapHero</span>()),       <span class="c">// MapBackdrop + radar ping + 2 chips</span>
+
+      <span class="t">Expanded</span>(child: <span class="t">SingleChildScrollView</span>(
+        padding: <span class="k">const</span> <span class="t">EdgeInsets</span>.all(<span class="t">PremiumSpacing</span>.xl),
+        child: <span class="t">Column</span>(crossAxisAlignment: <span class="t">CrossAxisAlignment</span>.start, children: [
+          <span class="t">Text</span>(<span class="s">'THE FLARE NETWORK'</span>, style: <span class="t">PremiumTextStyles</span>.labelSmall
+              .copyWith(color: <span class="t">PremiumColors</span>.textMuted, letterSpacing: <span class="n">3</span>)),
+          <span class="k">const</span> <span class="t">SizedBox</span>(height: <span class="t">PremiumSpacing</span>.md),
+          <span class="t">Text</span>(<span class="s">'When one car is stolen,\nthe whole city looks.'</span>,
+              style: <span class="t">PremiumTextStyles</span>.displayMedium),
+          <span class="k">const</span> <span class="t">SizedBox</span>(height: <span class="t">PremiumSpacing</span>.md),
+          <span class="t">Text</span>(<span class="s">'Report a vehicle and every Trackr nearby quietly '</span>
+               <span class="s">'scans for it...'</span>, style: <span class="t">PremiumTextStyles</span>.bodyLarge
+                  .copyWith(color: <span class="t">PremiumColors</span>.textSecondary)),
+          <span class="k">const</span> <span class="t">SizedBox</span>(height: <span class="t">PremiumSpacing</span>.xl),
+          ..._rows.map((r) =&gt; <span class="t">PitchRow</span>(icon: r[<span class="n">0</span>], title: r[<span class="n">1</span>], sub: r[<span class="n">2</span>])),
+        ]),
+      )),
+
+      <span class="c">// footer CTAs</span>
+      <span class="t">Padding</span>(padding: <span class="k">const</span> <span class="t">EdgeInsets</span>.all(<span class="t">PremiumSpacing</span>.xl), child: <span class="t">Column</span>(children: [
+        <span class="t">PrimaryButton</span>(<span class="s">'Create free account'</span>, onTap: () =&gt; context.go(<span class="s">'/auth'</span>)),
+        <span class="k">const</span> <span class="t">SizedBox</span>(height: <span class="t">PremiumSpacing</span>.md),
+        <span class="t">SoftButton</span>(<span class="s">'Look up a plate first'</span>, onTap: () =&gt; context.go(<span class="s">'/search'</span>)),
+      ])),
+    ]),
+  );
+}</code></pre>
+
+  <p>Each <code>PitchRow</code> is a 40px rounded icon tile (<code>TrackrIcon</code> in magenta) + a 15px title + 13px muted sub. The map hero reuses the same <code>MapBackdrop</code> painter the Map tab uses (abstract grid + roads, not a real map) — so the pitch previews the actual product surface.</p>
+
+  <div class="note"><span class="tag">Why one screen beats three</span> The old swiper made users <em>work</em> (swipe, read, skip) before they understood the value. The single pitch lands the emotional hook — a city watching for you — in one glance, with the product’s real map behind it. Fewer taps to the two doors, higher conversion.</div>
+</section>
+
+<!-- ============================ 10. SCREENS & SHELL ============================ -->
+<section class="page" id="s10">
+  <div class="sec-head"><span class="num">10</span><h2>Screen-by-screen &amp; the 5-tab shell</h2></div>
+
+  <h3>The shell: 5 tabs, center Network orb</h3>
+  <p>Your old nav has 4 tabs (Fleet · Maps · Analytics · Profile) with a floating pill bar and premium star badges. The new shell has <strong>5</strong>: Fleet · Map · <strong>Network</strong> · Stats · Me — with the Network tab raised as a <strong>radar orb</strong> in the center. Keep your <code>PageView</code> + premium-gate logic; change the items and the center treatment.</p>
+
+  <table>
+    <thead><tr><th>Index</th><th>Tab</th><th>Icon</th><th>Lands on</th><th>Premium gate</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td><strong>Fleet</strong></td><td><code>'fleet'</code></td><td>My Fleet — landing tab</td><td>No</td></tr>
+      <tr><td>1</td><td><strong>Map</strong></td><td><code>'map'</code></td><td>Live map of your vehicles</td><td>No (live tracking gated inside)</td></tr>
+      <tr><td>2</td><td><strong>Network</strong></td><td><code>'radar'</code> orb</td><td>Flare Network hub</td><td>No — free for everyone</td></tr>
+      <tr><td>3</td><td><strong>Stats</strong></td><td><code>'stats'</code></td><td>Analytics</td><td>Deep analytics gated</td></tr>
+      <tr><td>4</td><td><strong>Me</strong></td><td><code>'user'</code></td><td>Profile</td><td>No</td></tr>
+    </tbody>
+  </table>
+
+  <div class="filename">screens/app_shell.dart  (nav item changes)<span class="dot"> ●</span></div>
+  <pre><code><span class="k">final</span> _items = [
+  <span class="t">NavItem</span>(icon: <span class="s">'fleet'</span>, label: <span class="s">'Fleet'</span>),
+  <span class="t">NavItem</span>(icon: <span class="s">'map'</span>,   label: <span class="s">'Map'</span>),
+  <span class="t">NavItem</span>(icon: <span class="s">'radar'</span>, label: <span class="s">'Network'</span>, center: <span class="n">true</span>),  <span class="c">// raised orb</span>
+  <span class="t">NavItem</span>(icon: <span class="s">'stats'</span>, label: <span class="s">'Stats'</span>),
+  <span class="t">NavItem</span>(icon: <span class="s">'user'</span>,  label: <span class="s">'Me'</span>),
+];
+
+<span class="c">// the center orb: a magenta circle lifted above the bar with a lime glow</span>
+<span class="t">Widget</span> _centerOrb(<span class="k">bool</span> on) =&gt; <span class="t">Transform</span>.translate(
+  offset: <span class="k">const</span> <span class="t">Offset</span>(<span class="n">0</span>, <span class="n">-14</span>),
+  child: <span class="t">Container</span>(width: <span class="n">54</span>, height: <span class="n">54</span>,
+    decoration: <span class="t">BoxDecoration</span>(shape: <span class="t">BoxShape</span>.circle,
+      gradient: <span class="t">PremiumColors</span>.markGradient,
+      boxShadow: [<span class="t">BoxShadow</span>(color: <span class="t">PremiumColors</span>.primary.withOpacity(<span class="n">.45</span>),
+          blurRadius: <span class="n">22</span>, spreadRadius: <span class="n">1</span>)]),
+    child: <span class="k">const</span> <span class="t">TrackrIcon</span>(<span class="s">'radar'</span>, size: <span class="n">24</span>, color: <span class="t">Colors</span>.white)),
+);</code></pre>
+
+  <div class="note"><span class="tag">Keep your gating</span> The <code>_checkPremiumStatus()</code> + <code>emmanueladeleke239@gmail.com</code> override and <code>context.push(PaywallScreen)</code> logic carries over unchanged — just attach it to the Stats deep-features and the in-Map live tracking, not whole tabs. Network stays free; that’s the brand promise.</div>
+
+  <h3>The screen catalog &amp; how each moves</h3>
+  <table>
+    <thead><tr><th>Screen</th><th>Job</th><th>Key motion / interaction</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fleet</strong></td><td>Vehicle list, fleet stat strip, filter chips, FAB to add</td><td>Tap card → <code>push('/vehicle/:id')</code>. Chips filter in place. Stat strip animates counts.</td></tr>
+      <tr><td><strong>Vehicle detail</strong></td><td>Map hero, live stats, info, tracker panel</td><td>Hero map; tracker tiles → locate/geofence/trips/kill. “Report stolen” → modal.</td></tr>
+      <tr><td><strong>Map</strong></td><td>All vehicles on the abstract map; “near you” sheet</td><td>Pinch-zoom world; markers pulse if active; bottom sheet → Network.</td></tr>
+      <tr><td><strong>Network (Flare)</strong></td><td>Incoming alerts, broadcasting, report, sightings</td><td>“Spotted” → sighting flow; report → broadcast animation.</td></tr>
+      <tr><td><strong>Kill switch</strong></td><td>Immobilize a parked vehicle</td><td><strong>Slide-to-confirm</strong> → 4-digit PIN pad → state flips.</td></tr>
+      <tr><td><strong>Stats</strong></td><td>Distance spark, trip tiles, Guardian impact</td><td>Spark bars grow on enter; upsell → paywall.</td></tr>
+      <tr><td><strong>Profile / Settings</strong></td><td>Account, devices, notifications, privacy, security, appearance</td><td>Rows → 8 settings sub-pages; theme picker switches dark/light live.</td></tr>
+      <tr><td><strong>Paywall</strong></td><td>Premium plans, 7-day trial</td><td>Presented modally (slide up); plan cards select; “×” dismisses.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note lime"><span class="tag">Source of truth</span> Every one of these is fully built in the prototype (<code>app/screens_*.js</code>). When you implement a screen, open the matching <code>SCREENS.id</code> function — it has the exact layout, copy, spacing and states to mirror in Flutter widgets.</div>
+
+  <h3>Dark / light theming</h3>
+  <p>The prototype supports both, with light being warm-neutral (<code>#FBFAF7</code> paper). Wire it as a <code>ThemeMode</code> driven from the Appearance settings page. Because all surfaces read from <code>PremiumColors</code>, expose a light token set and switch — most screens lock to dark (splash, paywall, map) via a flag, exactly as the prototype’s <code>data-theme-lock="dark"</code>.</p>
+</section>
+
+<!-- ============================ 11. PURGE ============================ -->
+<section class="page" id="s11">
+  <div class="sec-head"><span class="num">11</span><h2>The purge checklist</h2></div>
+  <p class="lead">Delete the old design’s artifacts so nothing drifts back in. Do this <em>after</em> each replacement compiles — not all at once.</p>
+
+  <div class="cols">
+    <div>
+      <h4>Delete these files</h4>
+      <ul class="check">
+        <li class="x"><code>premium_splash_screen.dart</code> → replaced §8</li>
+        <li class="x"><code>premium_onboarding_screen.dart</code> → replaced §9</li>
+        <li class="x"><code>ParticlePainter</code> / <code>OnboardingParticlePainter</code></li>
+        <li class="x">Old loose <code>login_screen.dart</code> / <code>register_screen.dart</code> if folding into one <code>AuthScreen</code></li>
+        <li class="x">Any old logo PNGs &amp; the old favicon set in <code>web/icons/</code></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Rip out these patterns</h4>
+      <ul class="check">
+        <li class="x">“PREMIUM”, “Powered by Advanced AI”, “Initializing…” strings</li>
+        <li class="x">Gold/amber colour literals &amp; <code>PremiumColors.gold</code> call-sites</li>
+        <li class="x">3s splash auto-timer</li>
+        <li class="x"><code>Icons.*</code> Material glyphs → <code>TrackrIcon</code></li>
+        <li class="x"><code>gps_fixed</code>, <code>workspace_premium</code>, <code>star</code> badges</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Find these across the project</h4>
+  <pre><code><span class="m">$</span> grep -rn <span class="s">"Icons\."</span> lib/         <span class="c"># every Material icon to swap</span>
+<span class="m">$</span> grep -rni <span class="s">"premium experience\|powered by\|gold"</span> lib/
+<span class="m">$</span> grep -rn <span class="s">"context.go('/onboarding')\|/dashboard"</span> lib/  <span class="c"># old routes</span></code></pre>
+
+  <ul class="check">
+    <li>Replace <code>/onboarding</code> → <code>/pitch</code>, <code>/dashboard</code> → <code>/app</code> everywhere</li>
+    <li>Swap the launcher icon &amp; regenerate (§4) — confirm on a real device, not just the simulator</li>
+    <li>Replace <code>web/favicon.png</code> + <code>web/icons/*</code>, update <code>manifest.json</code> name/colors</li>
+    <li>Update <code>MaterialApp.title</code> and the iOS/Android display name to “Trackr”</li>
+    <li>Delete unused Material icon imports once <code>TrackrIcon</code> is everywhere</li>
+  </ul>
+  <div class="note warn"><span class="tag">Don’t purge yet</span> Keep your <b>services</b> — <code>auth_service</code>, <code>payment_service</code>, Firebase wiring, premium checks. This is a <b>UI</b> migration. The logic underneath is fine; only the presentation changes.</div>
+</section>
+
+<!-- ============================ 12. SEQUENCE ============================ -->
+<section class="page" id="s12">
+  <div class="sec-head"><span class="num">12</span><h2>Migration sequence</h2></div>
+  <p class="lead">Do it in this order — each step ships independently and the app stays runnable throughout.</p>
+
+  <ol class="steps">
+    <li><b>Tokens (§3).</b> Rewrite <code>premium_design_system.dart</code>. Add <code>google_fonts</code>. The whole app re-skins instantly; nothing breaks. <em>Commit.</em></li>
+    <li><b>Assets in (§2, §4).</b> Add <code>flutter_svg</code>, drop the 3 brand SVGs + the icon SVGs into <code>assets/</code>. Build <code>TrackrMark</code>, <code>TrackrWordmark</code>, <code>TrackrIcon</code>. <em>Commit.</em></li>
+    <li><b>Brand identity (§4–5).</b> Generate the launcher icon, favicon and native splash from the SVGs. Set the app display name to “Trackr”. <em>Commit.</em></li>
+    <li><b>Router (§7).</b> Add the new routes alongside the old ones; point <code>initialLocation</code> at <code>/splash</code>. Old screens still reachable.</li>
+    <li><b>Splash (§8).</b> Build the new <code>SplashScreen</code>; delete the old splash + particles. <em>Commit.</em></li>
+    <li><b>Pitch (§9).</b> Build <code>PitchScreen</code>; delete the onboarding swiper. Wire <code>/splash → /pitch → /auth|/search</code>. <em>Commit.</em></li>
+    <li><b>Auth (§7).</b> Restyle sign-in/register with the new fields, mark &amp; copy. Keep <code>auth_service</code> untouched.</li>
+    <li><b>App shell (§10).</b> Convert the 4-tab nav to the 5-tab shell with the Network orb. Keep premium gating &amp; <code>PageView</code>.</li>
+    <li><b>Core tabs.</b> Rebuild Fleet → Vehicle → Map → Stats → Profile against the prototype <code>screens_*.js</code>, one per commit.</li>
+    <li><b>Network &amp; tracker.</b> Add the Flare Network (hub, report, sighting) and the premium tracker screens (locate, geofence, kill switch, trips).</li>
+    <li><b>Settings &amp; paywall.</b> Build the settings hub + 8 sub-pages and the restyled paywall.</li>
+    <li><b>Purge (§11).</b> Run the greps, delete dead files, swap remaining Material icons, retire <code>PremiumColors.gold</code>. <em>Final commit.</em></li>
+  </ol>
+
+  <div class="note lime"><span class="tag">You won’t lose the design</span> Because the prototype is the spec and the tokens are centralized, every screen has an exact reference and a single place that controls its look. Build top-down through the flow and the new Trackr emerges screen by screen — fully, faithfully, on Flutter.</div>
+
+  <div class="foot">
+    <span>Trackr — Flutter Integration Guide</span>
+    <span>Quiet until it matters.</span>
+  </div>
+</section>
+
+</body>
+</html>

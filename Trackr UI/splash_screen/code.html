@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trackr Splash Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13a4ec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101c22",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            animation: {
+                'ping-slow': 'ping 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+                'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden selection:bg-primary selection:text-white">
+<div class="relative flex h-screen w-full flex-col items-center justify-between bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-hidden">
+<!-- Background Gradient Mesh -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-background-dark to-transparent opacity-80"></div>
+</div>
+<!-- Spacer for Safe Area -->
+<div class="h-16 w-full flex-none"></div>
+<!-- Main Center Content -->
+<div class="flex flex-col items-center justify-center flex-grow z-10 w-full px-6">
+<!-- Logo Container -->
+<div class="relative mb-10 group cursor-pointer">
+<!-- Radar/Ping Effects -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary/5 rounded-full animate-ping-slow"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 bg-primary/10 rounded-full animate-ping-slow" style="animation-delay: 1s;"></div>
+<!-- Main Icon Circle -->
+<div class="relative w-32 h-32 bg-background-dark border border-slate-800 dark:border-slate-700 rounded-full flex items-center justify-center shadow-[0_0_50px_-12px_rgba(19,164,236,0.5)] z-20">
+<!-- Icon Placeholder / Material Symbol -->
+<div class="w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-background-dark overflow-hidden relative">
+<div class="absolute inset-0 opacity-20 bg-[url('https://placeholder.pics/svg/300')] bg-cover bg-center mix-blend-overlay" data-alt="Abstract subtle tech texture pattern overlay"></div>
+<span class="material-symbols-outlined text-primary text-[64px] relative z-10 drop-shadow-[0_0_15px_rgba(19,164,236,0.6)]">directions_car</span>
+</div>
+</div>
+</div>
+<!-- Typography -->
+<div class="flex flex-col items-center gap-1 animate-pulse-slow">
+<h1 class="text-white dark:text-white tracking-tight text-[40px] font-extrabold leading-tight text-center">Trackr</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal text-center tracking-[0.2em] uppercase mt-2">Secure. Track. Monitor.</p>
+</div>
+</div>
+<!-- Bottom Loading Section -->
+<div class="flex flex-col w-full max-w-[280px] gap-3 pb-12 z-10 px-6">
+<div class="flex justify-between items-end">
+<p class="text-primary text-xs font-semibold uppercase tracking-wider">Loading System</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-mono">84%</p>
+</div>
+<!-- Progress Bar Component -->
+<div class="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full relative overflow-hidden w-[84%] shadow-[0_0_10px_rgba(19,164,236,0.5)]">
+<!-- Shimmer overlay using Tailwind arbitrary values -->
+<div class="absolute inset-0 bg-white/30 w-full -translate-x-full animate-[spin_2s_linear_infinite]" style="animation: slide 1.5s infinite linear; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);"></div>
+</div>
+</div>
+<p class="text-[10px] text-center text-slate-400 dark:text-slate-600 mt-4 font-medium">
+                Verifying Credentials • v2.4.0
+            </p>
+</div>
+</div>
+<!-- Inline styles for custom shimmer animation keyframes since Tailwind config is in script tag -->
+<style>
+        @keyframes slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</body></html>

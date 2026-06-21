@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trackr - Vehicle Search Results</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#135bec",
+                "background-light": "#f6f6f8",
+                "background-dark": "#101622",
+                "card-light": "#ffffff",
+                "card-dark": "#1E232E", 
+                "status-stolen": "#ef4444",
+                "status-active": "#10b981",
+                "status-refurbished": "#eab308",
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-gray-900 dark:text-white selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- Header -->
+<header class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center px-4 py-3 justify-between">
+<button class="text-gray-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Vehicle Details</h2>
+</div>
+<!-- Compact Search Bar -->
+<div class="px-4 pb-3">
+<div class="flex w-full items-center rounded-lg bg-white dark:bg-[#282e39] border border-gray-200 dark:border-gray-700 h-10 overflow-hidden shadow-sm">
+<div class="text-gray-500 dark:text-[#9da6b9] flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 bg-transparent border-none focus:ring-0 text-sm px-2 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-[#9da6b9]" placeholder="Search VIN, Plate, or Model" value=""/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col gap-6 p-4">
+<!-- Vehicle Identity Card -->
+<section class="flex flex-col gap-4">
+<!-- Image and Header -->
+<div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-md">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Silver sedan car parked on street side view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcsP6KpBfG3bFIpesUccdIB_kaEj9ENITnizsrIH_xCe5FYwrsHtlKnXfx6_cL53NH_Ne1FIaS8iG4WZDHGliHDo7Qm5_TH5K5bTdaX0T4RUZd2iHn41dTwoeHRSCTseb7KIhYiSaeV4jopLaHYDUTvsbUyJB7IoAjbbTzmFntSRwRMm6LqC5Wi1syuwIKx2Fmo4_9SwQoRv_Oz81-yQpHIk0-zvLXISZ6uF42nZ0QGSO4gOHvcrQu2zg95pcPq4UbmVZ26XiDswM");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="flex flex-col">
+<h1 class="text-white text-2xl font-bold leading-tight tracking-tight">2019 Honda Accord</h1>
+<p class="text-gray-300 text-sm font-medium opacity-90">Sport 1.5T Sedan 4D</p>
+</div>
+</div>
+</div>
+<!-- Status & Plate -->
+<div class="flex items-center justify-between gap-3">
+<!-- Status Badge: STOLEN -->
+<div class="flex-1 flex items-center justify-center gap-2 rounded-lg bg-status-stolen/15 border border-status-stolen py-3 px-4 shadow-sm">
+<span class="material-symbols-outlined text-status-stolen filled material-symbols-filled">warning</span>
+<p class="text-status-stolen text-base font-bold tracking-wide">STOLEN</p>
+</div>
+<!-- License Plate -->
+<div class="flex items-center justify-center rounded border-2 border-gray-400 bg-white px-3 py-2 shadow-sm min-w-[120px]">
+<div class="flex flex-col items-center">
+<span class="text-[8px] font-bold text-gray-500 uppercase leading-none mb-0.5">California</span>
+<span class="text-xl font-mono font-bold text-gray-900 tracking-wider leading-none">7FBT291</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Details Grid -->
+<section>
+<h3 class="text-gray-900 dark:text-white text-base font-semibold mb-3 px-1">Specifications</h3>
+<div class="grid grid-cols-2 gap-3">
+<!-- Item 1 -->
+<div class="flex flex-col p-3 rounded-lg bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-2 mb-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-primary text-[20px]">fingerprint</span>
+<span class="text-xs font-medium uppercase tracking-wider">VIN</span>
+</div>
+<p class="text-gray-900 dark:text-white font-mono text-sm truncate">1HGCM...3902</p>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col p-3 rounded-lg bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-2 mb-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-primary text-[20px]">palette</span>
+<span class="text-xs font-medium uppercase tracking-wider">Color</span>
+</div>
+<p class="text-gray-900 dark:text-white font-medium text-sm">Silver Metallic</p>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col p-3 rounded-lg bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-2 mb-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-primary text-[20px]">speed</span>
+<span class="text-xs font-medium uppercase tracking-wider">Mileage</span>
+</div>
+<p class="text-gray-900 dark:text-white font-medium text-sm">42,890 mi</p>
+</div>
+<!-- Item 4 -->
+<div class="flex flex-col p-3 rounded-lg bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-2 mb-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-primary text-[20px]">event_busy</span>
+<span class="text-xs font-medium uppercase tracking-wider">Reg. Exp</span>
+</div>
+<p class="text-red-500 font-medium text-sm">Expired 2mo ago</p>
+</div>
+</div>
+</section>
+<!-- Map Preview -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-gray-900 dark:text-white text-base font-semibold">Last Sighted</h3>
+<span class="text-xs text-gray-500 dark:text-gray-400">2h ago</span>
+</div>
+<div class="relative w-full h-40 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm group">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Map view of city streets with grid layout" data-location="Los Angeles" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0AG9FwYBWVMSumIT2YWTExgV2InhShLXOy4Gg2YEeAjQCeDyGUy3Hw_BBtYYSYWQ_no7uPbd3MywPd7gRRFdomNP8JwHNt0gqjqgCxUeuuLhODouQGf8-6WPhIcEmydYdsVtPPu3ucz3J6bO4ospwQRDwOix5R7lP6wf57csn-oXRdtHPlmGSnzWo7TLsj2r-bm0k-3-gm6HLEeEObTHC268o-K0J3BTkp7L5Zgex_kQ5tsWdOJRBdI7XJ6TaV8F8uGn7AagZlI");'></div>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+<!-- Location Pin -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-8 h-8 bg-primary/30 rounded-full animate-ping"></div>
+<div class="relative z-10 bg-primary text-white p-2 rounded-full shadow-lg border-2 border-white dark:border-gray-900">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+</div>
+</div>
+<!-- Address Tag -->
+<div class="absolute bottom-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur text-xs font-medium px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                        Downtown Metro, Sector 4
+                    </div>
+</div>
+</section>
+<!-- Community Feed -->
+<section class="flex flex-col gap-3 pb-4">
+<h3 class="text-gray-900 dark:text-white text-base font-semibold mb-1 px-1">Community Reports</h3>
+<!-- Report 1 -->
+<div class="flex gap-3 items-start p-4 rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-cover bg-center shrink-0 border border-gray-200 dark:border-gray-700" data-alt="Portrait of a male user looking at camera" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBq3eJiOXbBMk0E9V3th55xdzppe4SlwBPSlaqKOD-4CExOg_6Wyp3jgBH8O-kG79gnfWn7VIiS8MudMS0XL0sX0A639a7bkzG7rY1dr0nWJuqUFhIBf-UNHbeRUKiFXOsNda0ZE9IuERnTVEuTrlxDHWjzCjCVzI0b1YkCM20yeewets40uIflF76FHUEk1ORghAQhz00UHpwGeOw3d2r-WhYgSuG3rv57tbg9nvaHqAjMSxOZR0WhSKS01RbSj9EYKe8iOTY5msU");'></div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<p class="text-sm font-semibold text-gray-900 dark:text-white">Alex M.</p>
+<span class="text-xs text-gray-500">15m ago</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Saw this parked near the stadium entrance. The rear bumper looked damaged.
+                        </p>
+<div class="mt-2 flex gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">
+<span class="material-symbols-outlined text-[12px]">broken_image</span> Damaged
+                            </span>
+</div>
+</div>
+</div>
+<!-- Report 2 -->
+<div class="flex gap-3 items-start p-4 rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center shrink-0 text-primary font-bold border border-blue-200 dark:border-blue-800">
+                        AC
+                    </div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1.5">
+<p class="text-sm font-semibold text-gray-900 dark:text-white">AutoCheck</p>
+<span class="material-symbols-outlined text-primary text-[14px] filled material-symbols-filled" title="Verified Source">verified</span>
+</div>
+<span class="text-xs text-gray-500">2d ago</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Clean title history verified. No accidents reported prior to 2023.
+                        </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Footer Action -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-lg border-t border-gray-200 dark:border-gray-800 z-30">
+<div class="flex gap-3 max-w-md mx-auto">
+<button class="flex-1 flex items-center justify-center gap-2 bg-status-stolen hover:bg-red-600 text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-red-500/20 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">visibility</span>
+                    Report Sighting
+                </button>
+<button class="flex items-center justify-center bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-xl p-3.5 transition-colors">
+<span class="material-symbols-outlined">notifications_active</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

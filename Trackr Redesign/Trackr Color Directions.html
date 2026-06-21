@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackr — Colour directions</title>
+<link rel="stylesheet" href="assets/trackr.css">
+<style>
+  body { margin: 0; background:
+      radial-gradient(120% 70% at 85% -10%, rgba(255,255,255,0.04), transparent 45%), #0b0b0d;
+    color: #ececed; font-family: var(--font-ui); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 44px 30px 80px; }
+  .head h1 { font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  .head p { color: #8c8c92; font-size: 15px; max-width: 640px; line-height: 1.6; margin: 12px 0 0; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .col { background: #121214; border: 1px solid #232327; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
+  .col-head { padding: 22px 22px 16px; }
+  .col-num { font-family: var(--font-mono); font-size: 12px; color: var(--sig); }
+  .col-name { font-family: var(--font-display); font-size: 27px; font-weight: 600; letter-spacing: .02em; margin: 8px 0 0; }
+  .col-term { font-size: 13px; color: #9a9aa0; margin-top: 4px; }
+  .col-term b { color: var(--sig); font-weight: 600; }
+
+  /* alert mock */
+  .mock { margin: 0 18px; border-radius: 20px; padding: 26px 20px 22px; text-align: center; position: relative; overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 10%, var(--mock-glow), #100f12 60%); border: 1px solid #242428; }
+  .mock-badge { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; padding: 6px 11px; border-radius: 999px; background: var(--sig); color: var(--on-sig); }
+  .orb { width: 78px; height: 78px; border-radius: 50%; margin: 22px auto 18px; display: grid; place-items: center; position: relative; background: var(--orb-bg); box-shadow: 0 0 38px var(--sig-glow); }
+  .orb svg { width: 34px; height: 34px; color: var(--on-orb); }
+  .orb .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ring-c); animation: pg 2.4s ease-out infinite; }
+  @keyframes pg { 0%{transform:scale(1);opacity:.7} 100%{transform:scale(1.9);opacity:0} }
+  .mock-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.12; color: #fff; }
+  .mock-plate { font-family: var(--font-mono); font-size: 15px; font-weight: 600; letter-spacing: .1em; color: var(--sig); border: 1.5px dashed var(--sig-dash); border-radius: 10px; padding: 7px 14px; display: inline-block; margin: 12px 0; }
+  .mock-cta { display: block; width: 100%; border: none; border-radius: 999px; padding: 13px; font-family: var(--font-ui); font-weight: 700; font-size: 14px; background: var(--sig); color: var(--on-sig); cursor: default; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 22px 4px; }
+  .p { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+  .p .d { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .p-safe { color: #2FB37A; background: rgba(47,179,122,.14); }
+  .p-sig  { color: var(--sig); background: var(--sig-soft); }
+  .p-sig-solid { color: var(--on-sig); background: var(--sig); }
+
+  .swatches { display: flex; gap: 0; padding: 16px 22px; }
+  .sw { flex: 1; height: 56px; display: flex; align-items: flex-end; padding: 7px; }
+  .sw .h { font-family: var(--font-mono); font-size: 9.5px; }
+  .swatches { border-radius: 12px; overflow: hidden; margin: 0 22px; }
+
+  .why { padding: 14px 22px 24px; color: #9a9aa0; font-size: 13px; line-height: 1.6; border-top: 1px solid #232327; margin-top: auto; }
+  .why b { color: #d6d6d9; font-weight: 600; }
+  .ok { color: var(--sig); }
+
+  .namebank { margin-top: 48px; background: #121214; border: 1px solid #232327; border-radius: 24px; padding: 28px 30px; }
+  .namebank h2 { font-family: var(--font-display); font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .namebank .sub { color: #8c8c92; font-size: 14px; margin: 0 0 22px; }
+  .ng { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .nm { border: 1px solid #2a2a2e; border-radius: 16px; padding: 16px; }
+  .nm .t { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+  .nm .u { font-family: var(--font-mono); font-size: 11px; color: #FB6A1E; margin: 6px 0 8px; }
+  .nm .u.lime { color: #C2F03C; } .nm .u.mag { color: #FF1E78; } .nm .u.neutral { color: #9a9aa0; }
+  .nm .x { font-size: 12.5px; color: #9a9aa0; line-height: 1.5; }
+  .nm.star { border-color: #3a3a40; background: linear-gradient(150deg,#17171a,#121214); }
+  .nm .badge { font-size: 9px; font-weight: 700; letter-spacing: .1em; color: #0b0b0d; background: #d6d6d9; padding: 2px 6px; border-radius: 5px; margin-left: 8px; vertical-align: middle; }
+  @media (max-width: 880px){ .cols,.ng{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Three colour directions — none of them amber, none of them blue.</h1>
+    <p>Each is a complete system: a signature signal colour plus a name for the alert (since “Amber Alert” is taken). Shown on the moment that matters — the alert a nearby guardian receives. My pick is flagged below.</p>
+  </div>
+
+  <div class="cols" id="cols"></div>
+
+  <div class="namebank">
+    <h2>Naming the alert</h2>
+    <p class="sub">The network = <b style="color:#d6d6d9">Guardians</b> (kept). The thing they send out needs a name. Verb-able is best — “send up a ___”, “a ___ is live near you”.</p>
+    <div class="ng" id="names"></div>
+  </div>
+</div>
+
+<script>
+const carIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14M5 11v6m14-6v6M5 17v1.5M19 17v1.5M7.5 14h.01M16.5 14h.01"/></svg>';
+
+const DIRS = [
+  { num:'01', name:'VOLTAIC', term:'send up a <b>Pulse</b>', signame:'PULSE',
+    sig:'#C2F03C', onSig:'#1a2406', sigDeep:'#9BCC00', sigBright:'#DBFA6E',
+    vars:{ '--sig':'#C2F03C','--on-sig':'#1a2406','--sig-glow':'rgba(194,240,60,.45)','--sig-soft':'rgba(194,240,60,.16)','--sig-dash':'rgba(194,240,60,.6)','--mock-glow':'rgba(194,240,60,.12)','--orb-bg':'#C2F03C','--on-orb':'#1a2406','--ring-c':'#C2F03C' },
+    swatches:[['#DBFA6E','#1a2406'],['#C2F03C','#1a2406'],['#9BCC00','#fff'],['#E0371C','#fff']],
+    why:'<b>Phosphor-radar lime.</b> Reads as a live scanner, not a SaaS dashboard. Lime carries the “network is watching” energy; a hot red stays reserved for true danger. Anti-blue, high-voltage, unmistakably tech. <span class="ok">Risk: lime is having a moment, so execution has to stay disciplined.</span>' },
+
+  { num:'02', name:'PLASMA', term:'send up a <b>Flare</b>', signame:'FLARE', star:true,
+    sig:'#FF1E78', onSig:'#fff', sigDeep:'#E60060', sigBright:'#FF5C9D',
+    vars:{ '--sig':'#FF1E78','--on-sig':'#fff','--sig-glow':'rgba(255,30,120,.5)','--sig-soft':'rgba(255,30,120,.16)','--sig-dash':'rgba(255,30,120,.6)','--mock-glow':'rgba(255,30,120,.16)','--orb-bg':'#FF1E78','--on-orb':'#fff','--ring-c':'#FF5C9D' },
+    swatches:[['#FF5C9D','#3a0017'],['#FF1E78','#fff'],['#E60060','#fff'],['#2FB37A','#04140d']],
+    why:'<b>Electric magenta.</b> Urgent and hot like an alert should be, but owns a hue nobody in tracking/fleet uses. Does double duty as brand + alarm, leaving green free for “safe / recovered”. Cyberpunk confidence, very hard to mistake for anyone else.' },
+
+  { num:'03', name:'ION', term:'send up a <b>Flare</b>', signame:'DUOTONE',
+    sig:'#FF2D6E', onSig:'#fff', sigDeep:'#C2F03C', sigBright:'#FF6A9C',
+    vars:{ '--sig':'#FF2D6E','--on-sig':'#fff','--sig-glow':'rgba(255,45,110,.4)','--sig-soft':'rgba(255,45,110,.15)','--sig-dash':'rgba(194,240,60,.7)','--mock-glow':'rgba(120,90,40,.14)','--orb-bg':'linear-gradient(135deg,#C2F03C,#FF2D6E)','--on-orb':'#1a1208','--ring-c':'#C2F03C' },
+    swatches:[['#C2F03C','#1a2406'],['#FF2D6E','#fff'],['#9BCC00','#fff'],['#15161A','#fff']],
+    why:'<b>The “unique mix.”</b> Two ownable hues, two jobs: lime = the calm scan (“quiet”), magenta = the alert (“…until it matters”). The signature is the <i>gradient between them</i> — a relationship, not a colour, which is the hardest thing to copy. The concept literally lives in the palette.' },
+];
+
+document.getElementById('cols').innerHTML = DIRS.map(d => {
+  const v = Object.entries(d.vars).map(([k,val])=>`${k}:${val}`).join(';');
+  const sw = d.swatches.map(s=>`<div class="sw" style="background:${s[0]}"><span class="h" style="color:${s[1]}">${s[0]}</span></div>`).join('');
+  return `<div class="col" style="${v}">
+    <div class="col-head">
+      <div class="col-num">${d.num}${d.star?' · recommended':''}</div>
+      <div class="col-name">${d.name}</div>
+      <div class="col-term">alert: ${d.term}</div>
+    </div>
+    <div class="mock">
+      <span class="mock-badge">${d.signame==='DUOTONE'?'FLARE':d.signame} · 0.4 MI</span>
+      <div class="orb"><span class="ring"></span>${carIcon}</div>
+      <div class="mock-title">Stolen vehicle<br>passing near you</div>
+      <div class="mock-plate">EVX-001-NG</div>
+      <button class="mock-cta">I can see it</button>
+    </div>
+    <div class="pills">
+      <span class="p p-safe"><span class="d"></span>Active</span>
+      <span class="p p-sig-solid"><span class="d"></span>Stolen</span>
+      <span class="p p-sig"><span class="d"></span>Broadcasting</span>
+    </div>
+    <div class="swatches">${sw}</div>
+    <div class="why">${d.why}</div>
+  </div>`;
+}).join('');
+
+const NAMES = [
+  { t:'Flare', u:'“Send up a Flare.”', c:'mag', x:'A distress signal everyone in range sees instantly. Pairs perfectly if the signal colour glows. Verb-able, cinematic, ownable.', star:true },
+  { t:'Pulse', u:'“A Pulse is live near you.”', c:'lime', x:'Ties to the radar/scan-ring signature and the heartbeat of the network. Clean and techy.' },
+  { t:'Beacon', u:'“Drop a Beacon.”', c:'neutral', x:'Protective, location-led. Slightly more common, but warm and trustworthy.' },
+  { t:'Relay', u:'“The Relay reached 1,840.”', c:'neutral', x:'Emphasises the hand-off — guardians passing a sighting down the chain. Network-native.' },
+  { t:'Sweep', u:'“A Sweep is active.”', c:'neutral', x:'Radar sweeping for a plate. Active, investigative, fits the scan motif.' },
+  { t:'Wildfire', u:'“It spread like Wildfire.”', c:'neutral', x:'Captures how fast an alert propagates across the network. Memorable, energetic — maybe a touch dramatic.' },
+];
+document.getElementById('names').innerHTML = NAMES.map(n=>`
+  <div class="nm ${n.star?'star':''}">
+    <div class="t">${n.t}${n.star?'<span class="badge">FAVE</span>':''}</div>
+    <div class="u ${n.c}">${n.u}</div>
+    <div class="x">${n.x}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>

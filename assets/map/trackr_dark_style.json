@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Trackr Dark",
+  "sources": {
+    "openmaptiles": {
+      "type": "vector",
+      "url": "https://demotiles.maplibre.org/tiles/tiles.json"
+    }
+  },
+  "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#0b0f14"
+      }
+    },
+    {
+      "id": "coastline",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "coastline",
+      "paint": {
+        "line-color": "#0f1a24",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "countries-fill",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "countries",
+      "paint": {
+        "fill-color": "#0e1319"
+      }
+    },
+    {
+      "id": "countries-boundary",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "countries",
+      "paint": {
+        "line-color": "#1a2a3a",
+        "line-width": 0.7,
+        "line-opacity": 0.6
+      }
+    },
+    {
+      "id": "geolines",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "geolines",
+      "paint": {
+        "line-color": "#111a24",
+        "line-width": 0.5,
+        "line-dasharray": [3, 3]
+      }
+    },
+    {
+      "id": "centroids",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "centroids",
+      "minzoom": 3,
+      "layout": {
+        "text-field": "{name:latin}",
+        "text-font": ["Open Sans Bold"],
+        "text-size": {
+          "stops": [[3, 10], [6, 14]]
+        },
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.15
+      },
+      "paint": {
+        "text-color": "#3a5068",
+        "text-halo-color": "#0b0f14",
+        "text-halo-width": 1.5,
+        "text-opacity": 0.8
+      }
+    }
+  ]
+}

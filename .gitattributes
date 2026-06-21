@@ -1,0 +1,25 @@
+# Normalize line endings for cross-platform team collaboration.
+# All text files are stored as LF in the repo; Windows checkouts get CRLF.
+* text=auto
+
+# Dart / Flutter
+*.dart text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+
+# Web / JS
+*.js   text eol=lf
+*.ts   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+
+# Binaries — never diff or convert
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.ttf  binary
+*.otf  binary
+*.woff binary
+*.woff2 binary

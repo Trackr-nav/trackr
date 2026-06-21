@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Help &amp; Support - Trackr</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13a4ec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101c22",
+              "card-dark": "#18262e",
+              "card-light": "#ffffff",
+              "surface-dark": "#202e36",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283339;
+            border-radius: 3px;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col items-center">
+<div class="relative flex h-full min-h-screen w-full max-w-md flex-col overflow-x-hidden bg-background-light dark:bg-background-dark text-slate-900 dark:text-white shadow-2xl">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800/50 backdrop-blur-md bg-opacity-95 dark:bg-opacity-95">
+<div class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Help Center</h2>
+</div>
+<!-- SearchBar -->
+<div class="px-4 py-4">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-slate-400 dark:text-[#9db0b9] flex border-none bg-white dark:bg-card-dark items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-white dark:bg-card-dark focus:border-none h-full placeholder:text-slate-400 dark:placeholder:text-[#9db0b9] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal transition-all" placeholder="How can we help?" value=""/>
+</div>
+</label>
+</div>
+<!-- Ticket History Widget (New) -->
+<div class="px-4 mb-2">
+<div class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-card-dark border border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-full bg-blue-100 dark:bg-blue-900/30 text-primary">
+<span class="material-symbols-outlined" style="font-size: 20px;">confirmation_number</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recent Ticket</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">#209 - GPS Malfunction</span>
+</div>
+</div>
+<div class="px-2 py-1 rounded-md bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold">
+                    In Progress
+                </div>
+</div>
+</div>
+<!-- Section Header -->
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pt-4 pb-2">Quick Actions</h3>
+<!-- ImageGrid (Modified for Quick Actions) -->
+<div class="grid grid-cols-2 gap-3 p-4 pt-0">
+<!-- Item 1: Report Theft -->
+<div class="group flex flex-col gap-3 relative cursor-pointer">
+<div class="absolute inset-0 bg-red-500/10 dark:bg-red-900/20 rounded-xl z-0 group-hover:bg-red-500/20 transition-colors"></div>
+<div class="w-full relative overflow-hidden aspect-[4/3] rounded-xl border border-red-200 dark:border-red-900/50">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-60 dark:opacity-40" data-alt="Abstract red map warning pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZ45lhtw2RbySfnZKvvU0yYCiPZlstsTPia_CR3JyDGs1iBQMfMk4kobkYTEEHqWwO7I4h8jKJeQoprXpudqXxFyhGmjmQZOrnuqvY07WSI1kW0DWH1iFQBWo514GQfFlynO1ktBiwGHhFhf6ynwyXDELD0YWOXLi5LZxwNm8vg3H0dO-eWTw21eEyAUoYCJrjw3OwKx6dJl1cr1Sw5ZmlRw-yYU2prnHH3cV82b42gBwMrvumVW1oj_eueNgOwvoXnIfZn0nvz6Q");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-red-50/90 via-transparent to-transparent dark:from-red-950/90 dark:via-black/20"></div>
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<div class="bg-red-500 text-white p-1.5 rounded-lg shadow-lg">
+<span class="material-symbols-outlined block" style="font-size: 20px;">e911_emergency</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-normal">Report Theft</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Emergency help</p>
+</div>
+</div>
+<!-- Item 2: GPS Issues -->
+<div class="group flex flex-col gap-3 cursor-pointer">
+<div class="w-full relative overflow-hidden aspect-[4/3] rounded-xl bg-surface-dark border border-gray-200 dark:border-gray-800">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-20 group-hover:scale-105 transition-transform duration-500" data-alt="Abstract satellite network nodes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjxUIiu7XDR2uOm77iDn7LJtG5iRXJLbu3Kc-lRePaCTcBBFhq7xcnZLZhr87_d4ctNk287GhRKP4k-F_LV4Q6TeRDY3qi4lq-Czol_f0bqirbPsfXN0dqmv0uqIuWsvKJZ8Kr-6yvFpEj7MKbu456iIteend57d4nedh53U__xDlsEJai1W648QKJ1_3g0jgmm9NGOAyQFhKW9O_3WCsDJn77X8ceRN1Kf-BT6gMwPLnOX4vP6PITkJc_aFtPmj7Y-UcjGQqKXfM");'></div>
+<div class="absolute bottom-3 left-3">
+<div class="bg-primary/20 text-primary p-1.5 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined block" style="font-size: 20px;">satellite_alt</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-normal">GPS Issues</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Fix location</p>
+</div>
+</div>
+<!-- Item 3: Billing -->
+<div class="group flex flex-col gap-3 cursor-pointer">
+<div class="w-full relative overflow-hidden aspect-[4/3] rounded-xl bg-surface-dark border border-gray-200 dark:border-gray-800">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-20 group-hover:scale-105 transition-transform duration-500" data-alt="Abstract digital grid blue" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJonhStkgYFDkcQuky4NJNTuWtFiQVH1FZ12H41Cvojl8H84V8Zi7wL2SqmFVHHRI_gY5jXiGtdmHAUIBVV1avs8iTO_GZYTE7fySoXRRmTfB0ljMHbpjeHr8ID2uU4K4YG3Kv4cwbQizwPQkVOwCXLa1zMgyKI_Rek6UVQ8n4MFDmfilS0bTSKoXgCj78cB3GTFMgVIbfj1FZuqEjZMU5TQoGNo3NPlDXOUnLyeRCluP_CTaZatfZrNm3eZtk-oqTsoOjqzSkbYk");'></div>
+<div class="absolute bottom-3 left-3">
+<div class="bg-primary/20 text-primary p-1.5 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined block" style="font-size: 20px;">receipt_long</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-normal">Billing</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Manage plan</p>
+</div>
+</div>
+<!-- Item 4: Account -->
+<div class="group flex flex-col gap-3 cursor-pointer">
+<div class="w-full relative overflow-hidden aspect-[4/3] rounded-xl bg-surface-dark border border-gray-200 dark:border-gray-800">
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-20 group-hover:scale-105 transition-transform duration-500" data-alt="Abstract dark geometric shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAyt7hihmmL3r_b05nBbMOY0nU23XGN_bf1SPFXnUoWjTc8_77W3Cfc60UsQXhAcwfZO3RIOT8Qe5QRV5l7tOrKTZ0cA8JB07jul4RDlYsjb-cReU601QJIRAfO2qR_QOXkf93hGLpDKFWguuOrv2mEb30rewnSyJ7dXCZi52NEHpvqsUABSNAINsPqrIkLAjQtv6RNAxOZcPWrbIDEmSp9IwvtYYg9JzcjGaz-b53pER3Iz4GBpvdwlwIu-yXFzGoKuhBwEyo8to");'></div>
+<div class="absolute bottom-3 left-3">
+<div class="bg-primary/20 text-primary p-1.5 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined block" style="font-size: 20px;">person</span>
+</div>
+</div>
+</div>
+<div class="px-1">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-normal">Account</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Profile settings</p>
+</div>
+</div>
+</div>
+<!-- SectionHeader -->
+<div class="flex items-center justify-between px-4 pt-4 pb-2">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Top Questions</h3>
+<button class="text-primary text-sm font-medium hover:text-primary/80">View all</button>
+</div>
+<!-- Accordions -->
+<div class="flex flex-col px-4 gap-3">
+<details class="flex flex-col rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 px-4 py-2 group overflow-hidden transition-all duration-300">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-3">
+<p class="text-slate-900 dark:text-white text-sm font-medium leading-normal">How do I reset my tracker?</p>
+<div class="text-slate-400 dark:text-gray-500 group-open:rotate-180 transition-transform duration-300 group-open:text-primary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</summary>
+<div class="pb-3 pt-1 text-slate-600 dark:text-[#9db0b9] text-sm font-normal leading-relaxed border-t border-dashed border-gray-200 dark:border-gray-700/50 mt-1">
+                    Locate the small reset button on the side of your device. Hold it for 10 seconds until the LED flashes blue. Wait for 2 minutes for the system to reboot.
+                </div>
+</details>
+<details class="flex flex-col rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 px-4 py-2 group overflow-hidden transition-all duration-300">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-3">
+<p class="text-slate-900 dark:text-white text-sm font-medium leading-normal">My location isn't updating.</p>
+<div class="text-slate-400 dark:text-gray-500 group-open:rotate-180 transition-transform duration-300 group-open:text-primary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</summary>
+<div class="pb-3 pt-1 text-slate-600 dark:text-[#9db0b9] text-sm font-normal leading-relaxed border-t border-dashed border-gray-200 dark:border-gray-700/50 mt-1">
+                    Ensure your vehicle is in an open area with clear sky view. Underground garages may block GPS signals. If issues persist, try restarting the device via the app settings.
+                </div>
+</details>
+<details class="flex flex-col rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-800 px-4 py-2 group overflow-hidden transition-all duration-300">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-3">
+<p class="text-slate-900 dark:text-white text-sm font-medium leading-normal">How to share vehicle access?</p>
+<div class="text-slate-400 dark:text-gray-500 group-open:rotate-180 transition-transform duration-300 group-open:text-primary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</summary>
+<div class="pb-3 pt-1 text-slate-600 dark:text-[#9db0b9] text-sm font-normal leading-relaxed border-t border-dashed border-gray-200 dark:border-gray-700/50 mt-1">
+                    Go to Vehicle Settings &gt; Access Management. Click "Add User" and enter their email address. They will receive an invitation to view your vehicle's location.
+                </div>
+</details>
+</div>
+<!-- Contact / Footer Section -->
+<div class="mt-8 mb-8 px-4 flex flex-col gap-4">
+<div class="rounded-2xl bg-gradient-to-br from-card-dark to-background-dark p-6 border border-gray-200 dark:border-gray-800 text-center shadow-lg relative overflow-hidden">
+<!-- Abstract BG Decoration -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl -ml-10 -mb-10"></div>
+<h3 class="relative text-slate-900 dark:text-white text-lg font-bold mb-2">Still need help?</h3>
+<p class="relative text-slate-500 dark:text-gray-400 text-sm mb-6">Our support team is available 24/7 to assist with your vehicle security.</p>
+<button class="relative w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-primary/25 mb-3">
+<span class="material-symbols-outlined" style="font-size: 20px;">chat_bubble</span>
+                    Start Live Chat
+                </button>
+<button class="relative w-full flex items-center justify-center gap-2 bg-white dark:bg-white/5 hover:bg-gray-50 dark:hover:bg-white/10 text-slate-900 dark:text-white font-medium py-3.5 px-4 rounded-xl border border-gray-200 dark:border-white/10 transition-all">
+<span class="material-symbols-outlined" style="font-size: 20px;">mail</span>
+                    Email Support
+                </button>
+</div>
+<!-- Emergency Link -->
+<a class="flex items-center justify-center gap-2 text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 py-2 text-sm font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px; font-variation-settings: 'FILL' 1;">warning</span>
+                Call Emergency Hotline
+            </a>
+</div>
+<div class="h-6 w-full"></div>
+</div>
+</body></html>
